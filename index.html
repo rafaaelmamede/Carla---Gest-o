@@ -143,6 +143,7 @@ main{padding:34px clamp(18px,4vw,48px) 60px;position:relative;max-width:1280px;w
 .estrelas-input button svg{width:30px;height:30px}
 .estrelas-input button:focus-visible{outline:2px solid var(--ocre)}
 .filtro-chips{display:flex;gap:6px;flex-wrap:wrap}
+.filtro-chips[hidden]{display:none}
 .filtro-chips button{border:1.5px solid var(--linha);background:var(--papel);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--tinta-2)}
 .filtro-chips button[aria-pressed="true"]{background:var(--vinho);border-color:var(--vinho);color:var(--creme)}
 .vazio{color:var(--tinta-2);font-family:Fraunces,serif;font-style:italic;font-size:16px;padding:8px 4px}
@@ -258,6 +259,13 @@ dialog h3{font-size:23px;margin-bottom:16px;position:relative}
 .capa-escolhida{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--tinta-2)}
 .capa-escolhida img{width:40px;height:58px;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
 .capa-escolhida button{border:0;background:none;color:var(--vinho);text-decoration:underline;cursor:pointer;font-size:13px}
+.capa-escolhida{flex-wrap:wrap}
+.ed-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;max-height:330px;overflow-y:auto;padding:2px 2px 6px}
+.ed-grade button{border:1.5px solid var(--linha);background:#fff;border-radius:11px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;text-align:left;font-size:11.5px;color:var(--tinta-2);line-height:1.25}
+.ed-grade button:hover{border-color:var(--vinho-claro)}
+.ed-grade button[aria-pressed="true"]{border-color:var(--vinho);box-shadow:0 0 0 3px rgba(158,48,70,.18);background:#FBF1F2}
+.ed-grade img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px 6px 6px 3px;background:#EFE6C9;margin-bottom:3px}
+.ed-grade b{color:var(--vinho-esc);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .op-capa{width:46px;height:66px;object-fit:cover;border-radius:3px 6px 6px 3px;flex:none;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
 .item .mini-capa{width:30px;height:44px;object-fit:cover;border-radius:3px 5px 5px 3px;flex:none}
@@ -660,7 +668,8 @@ const FORMS = {
     { k: 'capa', t: 'hidden' } ] },
   livros: { nome: 'livro', campos: [
     { k: 'titulo', l: 'Título', t: 'text', req: 1, inteiro: 1 },
-    { k: 'autor', l: 'Autor(a)', t: 'text', inteiro: 1 },
+    { k: 'autor', l: 'Autor(a)', t: 'text' },
+    { k: 'editora', l: 'Editora', t: 'text' },
     { k: 'paginas', l: 'Total de páginas', t: 'number', req: 1 },
     { k: 'atual', l: 'Página atual', t: 'number' },
     { k: 'status', l: 'Situação', t: 'select', o: [['lendo', 'Lendo agora'], ['fila', 'Na fila'], ['lido', 'Lido']] },
@@ -742,12 +751,12 @@ function ordenar(lista, q) {
 async function buscarLivros(q) {
   const [gb, ol] = await Promise.all([
     getJSON('https://www.googleapis.com/books/v1/volumes?maxResults=10&printType=books&q=' + enc(q)),
-    getJSON('https://openlibrary.org/search.json?limit=15&lang=pt&fields=title,author_name,first_publish_year,cover_i,number_of_pages_median&q=' + enc(q))]);
+    getJSON('https://openlibrary.org/search.json?limit=15&lang=pt&fields=key,title,author_name,first_publish_year,cover_i,number_of_pages_median&q=' + enc(q))]);
   if (!gb && !ol) throw new Error('sem rede');
   const out = [], vistos = new Set(), add = r => { const k = normal(r.titulo + '|' + r.autor); if (r.titulo && !vistos.has(k)) { vistos.add(k); out.push(r); } };
   for (const it of gb?.items || []) { const v = it.volumeInfo || {}, th = (v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || '').replace(/^http:/, 'https:');
-    add({ titulo: v.title + (v.subtitle && v.title.length < 18 ? ': ' + v.subtitle : ''), autor: nomes(v.authors), ano: (v.publishedDate || '').slice(0, 4), paginas: v.pageCount || 0, capa: th.replace('&edge=curl', ''), mini: th, fonte: 'Google Books' }); }
-  for (const d of ol?.docs || []) add({ titulo: d.title, autor: nomes(d.author_name), ano: d.first_publish_year ? String(d.first_publish_year) : '', paginas: d.number_of_pages_median || 0,
+    add({ titulo: v.title + (v.subtitle && v.title.length < 18 ? ': ' + v.subtitle : ''), autor: nomes(v.authors), ano: (v.publishedDate || '').slice(0, 4), paginas: v.pageCount || 0, editora: v.publisher || '', capa: th.replace('&edge=curl', ''), mini: th, fonte: 'Google Books' }); }
+  for (const d of ol?.docs || []) add({ titulo: d.title, autor: nomes(d.author_name), ano: d.first_publish_year ? String(d.first_publish_year) : '', paginas: d.number_of_pages_median || 0, obra: d.key || '',
     capa: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '', mini: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '', fonte: 'Open Library' });
   return ordenar(out, q).slice(0, 8);
 }
@@ -772,7 +781,66 @@ async function buscarFilmes(q) {
   const pt = await cartazes('pt', filmes.filter(f => !en[f.sitelinks?.enwiki?.title] && f.sitelinks?.ptwiki).map(f => f.sitelinks.ptwiki.title));
   return ordenar(filmes.map(f => { const capa = en[f.sitelinks?.enwiki?.title] || pt[f.sitelinks?.ptwiki?.title] || '';
     const gen = lab(rot[val(f, 'P136')[0]?.id]).replace(/^filme (de |do |da )?/i, '').replace(/ cinematogr[aá]fic[ao]$/i, '');
-    return { titulo: lab(f), autor: val(f, 'P57').map(v => lab(rot[v.id])).filter(Boolean).slice(0, 2).join(', '), ano: (val(f, 'P577')[0]?.time || '').slice(1, 5), genero: gen ? gen[0].toUpperCase() + gen.slice(1) : '', capa, mini: capa, fonte: 'Wikidata' }; }), q);
+    return { qid: f.id, titulo: lab(f), autor: val(f, 'P57').map(v => lab(rot[v.id])).filter(Boolean).slice(0, 2).join(', '), ano: (val(f, 'P577')[0]?.time || '').slice(1, 5), genero: gen ? gen[0].toUpperCase() + gen.slice(1) : '', capa, mini: capa, fonte: 'Wikidata' }; }), q);
+}
+
+/* Edições e capas: várias editoras e capas de um mesmo livro, ou vários cartazes de um filme. */
+async function edicoesLivro(titulo, autor, obra) {
+  const aut = (autor || '').split(',')[0].trim(), nt = normal(titulo);
+  const OL = 'https://openlibrary.org/search.json?';
+  const casa = t => { const x = normal(t); return x && (x.includes(nt) || nt.includes(x)); };
+  const gbq = enc(`intitle:${titulo}` + (aut ? ` inauthor:${aut}` : ''));
+  const [porTitulo, geral, gb, gbPt] = await Promise.all([
+    getJSON(OL + 'limit=30&fields=key,title,edition_count,cover_i,publisher,first_publish_year,language,number_of_pages_median&title=' + enc(titulo) + (aut ? '&author=' + enc(aut) : '')),
+    getJSON(OL + 'limit=5&fields=key,title,edition_count&q=' + enc(titulo + ' ' + aut)),
+    getJSON('https://www.googleapis.com/books/v1/volumes?maxResults=40&printType=books&q=' + gbq),
+    getJSON('https://www.googleapis.com/books/v1/volumes?maxResults=40&printType=books&langRestrict=pt&q=' + gbq)]);
+  if (!porTitulo && !geral && !gb && !gbPt) throw new Error('sem rede');
+  // obras com mais edições (normalmente a original, com traduções de várias editoras)
+  const obras = [...new Set([obra, ...[...(geral?.docs || []), ...(porTitulo?.docs || [])].sort((x, y) => (y.edition_count || 0) - (x.edition_count || 0)).slice(0, 2).map(d => d.key)].filter(Boolean))].slice(0, 3);
+  const eds = await Promise.all(obras.map(k => getJSON(`https://openlibrary.org${k}/editions.json?limit=300`, 12000)));
+  const lista = [], vistos = new Set();
+  const add = e => { if (!e.capa || vistos.has(e.capa)) return; vistos.add(e.capa); lista.push(e); };
+  for (const d of porTitulo?.docs || []) if (d.cover_i && casa(d.title))
+    add({ capa: `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`, editora: (d.publisher || [])[0] || '', ano: d.first_publish_year ? String(d.first_publish_year) : '', paginas: d.number_of_pages_median || 0, lingua: (d.language || []).length === 1 ? d.language[0] : (d.language || []).includes('por') ? 'por' : '', fonte: 'Open Library' });
+  for (const r of eds) for (const e of r?.entries || []) {
+    const c = (e.covers || []).find(x => x > 0); if (!c) continue;
+    add({ capa: `https://covers.openlibrary.org/b/id/${c}-M.jpg`, editora: (e.publishers || [])[0] || '', ano: (String(e.publish_date || '').match(/\d{4}/) || [''])[0],
+      paginas: e.number_of_pages || 0, lingua: ((e.languages || [])[0]?.key || '').split('/').pop(), fonte: 'Open Library' });
+  }
+  for (const it of [...(gbPt?.items || []), ...(gb?.items || [])]) {
+    const v = it.volumeInfo || {}; if (!casa(v.title)) continue;
+    const th = (v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || '').replace(/^http:/, 'https:').replace('&edge=curl', ''); if (!th) continue;
+    add({ capa: th, editora: v.publisher || '', ano: (v.publishedDate || '').slice(0, 4), paginas: v.pageCount || 0, lingua: { pt: 'por', en: 'eng', es: 'spa', fr: 'fre', it: 'ita', de: 'ger' }[v.language] || v.language || '', fonte: 'Google Books' });
+  }
+  const peso = l => l === 'por' ? 0 : ['eng', 'spa', 'fre', 'ita'].includes(l) ? 1 : !l ? 2 : 3;
+  for (const e of lista) e.pt = e.lingua === 'por';
+  return lista.map((e, i) => [e, i]).sort(([x, i], [y, j]) => peso(x.lingua) - peso(y.lingua) || (!!y.editora - !!x.editora) || i - j).map(z => z[0]).slice(0, 60);
+}
+async function cartazesFilme(titulo, qid) {
+  const W = 'https://www.wikidata.org/w/api.php?format=json&origin=*&';
+  if (!qid) qid = (await buscarFilmes(titulo))[0]?.qid;
+  if (!qid) return [];
+  const e = (await getJSON(W + 'action=wbgetentities&props=claims|sitelinks&ids=' + qid))?.entities?.[qid];
+  if (!e) throw new Error('sem rede');
+  const lista = [], vistos = new Set(), add = (capa, editora) => { if (capa && !vistos.has(capa)) { vistos.add(capa); lista.push({ capa, editora, ano: '', paginas: 0 }); } };
+  const arquivo = n => `https://commons.wikimedia.org/wiki/Special:FilePath/${enc(n.replace(/ /g, '_'))}?width=400`;
+  for (const [p, rot] of [['P3383', 'Cartaz oficial'], ['P18', 'Imagem do filme']]) for (const c of e.claims?.[p] || []) { const v = c.mainsnak?.datavalue?.value; if (v) add(arquivo(v), rot); }
+  const NOMES = { pt: 'português', en: 'inglês', es: 'espanhol', fr: 'francês', it: 'italiano', de: 'alemão', ja: 'japonês', ko: 'coreano', zh: 'chinês', ru: 'russo', pl: 'polonês', nl: 'holandês', sv: 'sueco', tr: 'turco', uk: 'ucraniano', cs: 'tcheco', hu: 'húngaro', fa: 'persa', he: 'hebraico', ar: 'árabe' };
+  const wikis = Object.entries(e.sitelinks || {}).filter(([k]) => /^[a-z_]+wiki$/.test(k) && !/^(commons|species|meta|simple)wiki$/.test(k))
+    .map(([k, v]) => [k.slice(0, -4).replace(/_/g, '-'), v.title]).sort(([x], [y]) => (x === 'pt' ? -2 : x === 'en' ? -1 : 0) - (y === 'pt' ? -2 : y === 'en' ? -1 : 0) || (NOMES[y] ? 1 : 0) - (NOMES[x] ? 1 : 0)).slice(0, 24);
+  const res = await Promise.all(wikis.map(([l, t]) => getJSON(`https://${l}.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages|images&piprop=thumbnail|name&pithumbsize=400&pilicense=any&imlimit=40&redirects=1&titles=` + enc(t))));
+  const extras = [], arquivos = new Set();
+  const novoArq = n => { const k = decodeURIComponent(String(n)).toLowerCase().replace(/^.*\//, '').replace(/^\d+px-/, '').replace(/[ _]/g, ''); if (arquivos.has(k)) return false; arquivos.add(k); return true; };
+  for (const [n, rot] of lista.map(x => [x.capa.split('FilePath/')[1]?.split('?')[0], x.editora])) if (n) novoArq(n);
+  res.forEach((r, i) => { const rot = 'Wikipédia em ' + (NOMES[wikis[i][0]] || (() => { try { return new Intl.DisplayNames(['pt-BR'], { type: 'language' }).of(wikis[i][0]); } catch (_) { return wikis[i][0]; } })()); for (const p of Object.values(r?.query?.pages || {})) {
+    if (p.thumbnail && novoArq(p.pageimage || p.thumbnail.source)) add(p.thumbnail.source.split('?')[0], rot);
+    for (const im of p.images || []) if (/(poster|cartaz|affiche|cartel|locandina|plakat|afisz|постер|ポスター|포스터)/i.test(im.title) && /\.(jpe?g|png|webp)$/i.test(im.title)) extras.push([im.title.replace(/^[^:]+:/, ''), rot]);
+  } });
+  for (const [n, rot] of extras) if (novoArq(n)) add(arquivo(n), rot + ', outro cartaz');
+  const cm = await getJSON('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=400&gsrsearch=' + enc(`intitle:"${titulo}" poster filetype:bitmap`));
+  for (const p of Object.values(cm?.query?.pages || {})) if (p.imageinfo?.[0]?.thumburl && novoArq(p.title.replace(/^[^:]+:/, ''))) add(p.imageinfo[0].thumburl, 'Wikimedia Commons');
+  return lista.slice(0, 40);
 }
 
 function ligarSugestoes(col) {
@@ -780,21 +848,56 @@ function ligarSugestoes(col) {
   tit.setAttribute('autocomplete', 'off');
   tit.setAttribute('role', 'combobox'); tit.setAttribute('aria-autocomplete', 'list'); tit.setAttribute('aria-controls', 'sugLista'); tit.setAttribute('aria-expanded', 'false');
   tit.placeholder = livro ? 'Comece a digitar e escolha uma sugestão' : 'Comece a digitar e escolha uma sugestão';
-  tit.insertAdjacentHTML('afterend', `<ul class="sugestoes" id="sugLista" role="listbox" hidden></ul><div class="sug-st" id="sugSt" aria-live="polite"></div><div class="capa-escolhida" id="capaEsc" hidden></div>`);
-  const ul = $('#sugLista'), st = $('#sugSt'), caixa = $('#capaEsc');
+  tit.insertAdjacentHTML('afterend', `<ul class="sugestoes" id="sugLista" role="listbox" hidden></ul><div class="sug-st" id="sugSt" aria-live="polite"></div><div class="capa-escolhida" id="capaEsc"></div>`);
+  tit.parentElement.insertAdjacentHTML('afterend', `<div class="campo inteiro edicoes" id="edicoes" hidden><label>${livro ? 'Escolha a edição e a capa' : 'Escolha o cartaz'}</label><div class="sug-st" id="edSt" aria-live="polite"></div><div class="filtro-chips" id="edFiltro" hidden></div><div class="ed-grade" id="edGrade"></div></div>`);
+  const ul = $('#sugLista'), st = $('#sugSt'), caixa = $('#capaEsc'), edBox = $('#edicoes'), edSt = $('#edSt'), edGrade = $('#edGrade');
+  let edicoes = [], vezEd = 0, soPt = true;
+  const edFiltro = $('#edFiltro');
+  const desenhaEdicoes = () => {
+    const nPt = edicoes.filter(e => e.pt).length, usaPt = livro && soPt && nPt > 0;
+    edFiltro.hidden = !livro || !nPt || nPt === edicoes.length;
+    edFiltro.innerHTML = `<button type="button" data-pt="1" aria-pressed="${usaPt}">Em português (${nPt})</button><button type="button" data-pt="0" aria-pressed="${!usaPt}">Todas (${edicoes.length})</button>`;
+    const vis = edicoes.map((e, i) => [e, i]).filter(([e]) => !usaPt || e.pt);
+    edSt.textContent = `${vis.length} ${livro ? (vis.length > 1 ? 'edições com capa' : 'edição com capa') : (vis.length > 1 ? 'imagens' : 'imagem')}. Toque para escolher.`;
+    edGrade.innerHTML = vis.map(([e, i]) => `<button type="button" data-ed="${i}" aria-pressed="${e.capa === capaInp.value}"><img src="${esc(e.capa)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"><b>${esc(e.editora || (livro ? 'Editora não informada' : ''))}</b><span>${esc([e.ano, e.paginas ? e.paginas + ' págs.' : '', e.pt ? 'em português' : ''].filter(Boolean).join(' · '))}</span></button>`).join('');
+    edGrade.scrollTop = 0;
+  };
+  edFiltro.addEventListener('click', e => { const b = e.target.closest('[data-pt]'); if (b) { soPt = b.dataset.pt === '1'; desenhaEdicoes(); } });
+  const nomeCapa = livro ? 'capa' : 'cartaz';
+  const carregaEdicoes = async (ref = {}) => {
+    const t = tit.value.trim(); if (t.length < 2) { st.textContent = 'Digite o título primeiro.'; return; }
+    const minha = ++vezEd; edBox.hidden = false; edGrade.innerHTML = ''; edFiltro.hidden = true; edSt.textContent = livro ? 'Procurando edições e capas…' : 'Procurando cartazes…';
+    try {
+      const r = livro ? await edicoesLivro(t, $('#f_autor').value, ref.obra) : await cartazesFilme(t, ref.qid);
+      if (minha !== vezEd) return;
+      edicoes = r;
+      if (!r.length) { edSt.textContent = `Não achei outras ${livro ? 'capas' : 'imagens'} para este título.`; return; }
+      soPt = true; desenhaEdicoes();
+    } catch (_) { if (minha === vezEd) edSt.textContent = 'Sem internet para buscar capas agora.'; }
+  };
+  edGrade.addEventListener('click', e => {
+    const b = e.target.closest('[data-ed]'); if (!b) return;
+    const r = edicoes[Number(b.dataset.ed)];
+    capaInp.value = r.capa;
+    if (livro) { if (r.editora) $('#f_editora').value = r.editora; if (r.paginas) $('#f_paginas').value = r.paginas; }
+    edGrade.querySelectorAll('[data-ed]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    mostraCapa();
+  });
   let timer = 0, vez = 0, res = [], ativo = -1;
-  const mostraCapa = () => { const u = capaInp.value; caixa.hidden = !u;
-    caixa.innerHTML = u ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span>${livro ? 'Capa' : 'Cartaz'} guardada.</span><button type="button" id="tirarCapa">tirar</button>` : ''; };
+  const mostraCapa = () => { const u = capaInp.value;
+    caixa.innerHTML = (u ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span>${livro ? 'Capa guardada' : 'Cartaz guardado'}${livro && $('#f_editora').value ? ' · ' + esc($('#f_editora').value) : ''}.</span><button type="button" id="tirarCapa">tirar</button>` : '')
+      + `<button type="button" id="verCapas">${u ? `ver outras ${livro ? 'capas e edições' : 'imagens'}` : `procurar ${livro ? 'capas e edições' : 'cartazes'}`}</button>`; };
   const fecha = () => { ul.hidden = true; ativo = -1; tit.setAttribute('aria-expanded', 'false'); tit.removeAttribute('aria-activedescendant'); };
   const marca = i => { ativo = i; ul.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-selected', j === i)); const b = ul.querySelectorAll('button')[i]; if (b) { b.scrollIntoView({ block: 'nearest' }); tit.setAttribute('aria-activedescendant', b.id); } };
   const escolhe = i => {
     const r = res[i]; if (!r) return;
     const poe = (k, v) => { const el = $('#f_' + k); if (el && v) el.value = v; };
     poe('titulo', r.titulo);
-    if (livro) { poe('autor', r.autor); poe('paginas', r.paginas || ''); }
+    if (livro) { poe('autor', r.autor); poe('paginas', r.paginas || ''); $('#f_editora').value = r.editora || ''; }
     else { poe('diretor', r.autor); poe('ano', r.ano); if (!$('#f_genero').value) poe('genero', r.genero); }
     capaInp.value = r.capa || ''; mostraCapa(); fecha();
     st.textContent = 'Preenchido com a sugestão. Confira e ajuste se precisar.';
+    carregaEdicoes(r);
   };
   const busca = async q => {
     const minha = ++vez; st.textContent = 'Procurando sugestões…';
@@ -824,7 +927,10 @@ function ligarSugestoes(col) {
   tit.addEventListener('blur', () => setTimeout(fecha, 180));
   ul.addEventListener('mousedown', e => e.preventDefault());
   ul.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) escolhe(Number(b.dataset.i)); });
-  caixa.addEventListener('click', e => { if (e.target.id === 'tirarCapa') { capaInp.value = ''; mostraCapa(); } });
+  caixa.addEventListener('click', e => {
+    if (e.target.id === 'tirarCapa') { capaInp.value = ''; mostraCapa(); edGrade.querySelectorAll('[data-ed]').forEach(x => x.setAttribute('aria-pressed', 'false')); }
+    if (e.target.id === 'verCapas') carregaEdicoes();
+  });
   mostraCapa();
 }
 
@@ -1057,7 +1163,7 @@ function cartaoLivro(l, i) {
     ritmo = d > 0 ? `${Math.ceil(falta / d)} págs/dia para terminar até ${fmtCurta(l.fim)}` : d === 0 ? 'meta termina hoje!' : `meta venceu em ${fmtCurta(l.fim)}`;
   }
   return `<div class="livro"><div class="capa">${capaLivro(i)}${l.capa ? `<img src="${esc(l.capa)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div><div>
-    <div class="t">${esc(l.titulo)}</div><div class="a">${esc(l.autor || '')}</div>
+    <div class="t">${esc(l.titulo)}</div><div class="a">${esc([l.autor, l.editora].filter(Boolean).join(' · '))}</div>
     ${l.status !== 'fila' ? `<div class="barra agua" style="margin-top:8px"><span style="width:${pct}%"></span></div>
     <div class="meta"><span>pág. ${l.atual} de ${l.paginas} (${Math.round(pct)}%)</span><span>${ritmo}</span></div>` : `<div class="meta"><span>${l.paginas} páginas</span></div>`}
     <div class="acoes">${l.status === 'lendo' ? `<button class="btn peq" data-act="ler" data-id="${l.id}">Registrar leitura</button>` : l.status === 'fila' ? `<button class="btn ghost peq" data-act="comecar" data-id="${l.id}">Começar a ler</button>` : '<span class="chip ok">lido</span>'}
@@ -1099,7 +1205,7 @@ function cartaoOpiniao(x, col) {
   const ehLivro = col === 'livros';
   const cores = ['#9E3046', '#4E6E42', '#2F7FA8', '#C77D22'];
   const cor = cores[(x.titulo || '').length % cores.length];
-  const sub = ehLivro ? (x.autor || '') : [x.diretor, x.ano || ''].filter(Boolean).join(', ');
+  const sub = ehLivro ? [x.autor, x.editora].filter(Boolean).join(' · ') : [x.diretor, x.ano || ''].filter(Boolean).join(', ');
   const quando = ehLivro ? (x.terminado ? 'terminado em ' + fmtCurta(x.terminado) : '') : (x.data ? 'assistido em ' + fmtCurta(x.data) : '');
   return `<article class="opiniao" style="--cor:${cor}">${mancha(cor, .35)}
     <div class="op-cab">${x.capa ? `<img class="op-capa" src="${esc(x.capa)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div><div class="op-t">${esc(x.titulo)}</div><div class="op-a">${esc(sub)}</div></div></div>
