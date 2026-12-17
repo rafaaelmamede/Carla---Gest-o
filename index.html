@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carla · Escritório &amp; Vida</title>
-<link rel="icon" id="favicon" type="image/svg+xml" href="data:,">
+<link rel="icon" id="favicon" type="image/svg+xml" href="icons/lirio.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#9E3046">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Carla">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -238,6 +245,24 @@ dialog h3{font-size:23px;margin-bottom:16px;position:relative}
 .campo input,.campo select,.campo textarea{border:1.5px solid var(--linha);border-radius:10px;padding:9px 11px;background:#fff;width:100%}
 .campo textarea{min-height:70px;resize:vertical}
 .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--vinho-claro);box-shadow:0 0 0 3px rgba(158,48,70,.15)}
+.campo .sug-st{font-size:12.5px;color:var(--tinta-2);font-style:italic;min-height:0}
+.sugestoes{list-style:none;margin:2px 0 0;padding:4px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;max-height:250px;overflow-y:auto;box-shadow:0 14px 30px -18px rgba(58,35,40,.45)}
+.sugestoes[hidden]{display:none}
+.sugestoes button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:7px 8px;border-radius:9px;cursor:pointer;text-align:left;color:var(--tinta)}
+.sugestoes button:hover,.sugestoes button[aria-selected="true"]{background:#F6ECEE}
+.sugestoes img,.sugestoes .sem{width:34px;height:48px;border-radius:3px 5px 5px 3px;object-fit:cover;flex:none;background:#EFE6C9}
+.sugestoes .sem{display:grid;place-items:center;font-size:9px;color:var(--tinta-2);text-align:center;line-height:1.1}
+.sugestoes b{display:block;font-family:Fraunces,serif;font-weight:800;color:var(--vinho-esc);font-size:15px;line-height:1.2}
+.sugestoes i{display:block;font-size:12.5px;color:var(--tinta-2)}
+.sug-fonte{font-size:11px;color:var(--tinta-2);text-align:right;padding:2px 8px 0}
+.capa-escolhida{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--tinta-2)}
+.capa-escolhida img{width:40px;height:58px;object-fit:cover;border-radius:3px 6px 6px 3px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
+.capa-escolhida button{border:0;background:none;color:var(--vinho);text-decoration:underline;cursor:pointer;font-size:13px}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.op-capa{width:46px;height:66px;object-fit:cover;border-radius:3px 6px 6px 3px;flex:none;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
+.item .mini-capa{width:30px;height:44px;object-fit:cover;border-radius:3px 5px 5px 3px;flex:none}
+#btnInstalar[hidden]{display:none}
+.instalar-passos{margin:0 0 6px 20px;line-height:1.6}
 .dlg-acoes{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;position:relative}
 .dlg-mancha{position:absolute;right:-40px;top:-50px;width:200px;opacity:.5;pointer-events:none}
 
@@ -324,6 +349,7 @@ main>.mancha-topo{z-index:0;position:absolute}
     <button class="nav-btn" data-view="escritorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M7 21h10M4 7h16M4 7l-2.5 6a3 3 0 0 0 5 0L4 7zM20 7l-2.5 6a3 3 0 0 0 5 0L20 7z"/></svg><span>Escritório</span></button>
     <button class="nav-btn" data-view="pessoal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.6 12 21 12 21z"/></svg><span>Vida pessoal</span></button>
     <button class="nav-btn" data-view="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></button>
+    <button class="nav-btn" id="btnInstalar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3M10.5 18.5h3"/></svg><span>Instalar app</span></button>
     <div class="rodape">
       <button id="btnExportar">Baixar cópia de segurança</button>
       <button id="btnImportar">Restaurar cópia</button>
@@ -334,6 +360,16 @@ main>.mancha-topo{z-index:0;position:absolute}
 
   <main id="main"></main>
 </div>
+
+<dialog id="dlgInstalar">
+  <form method="dialog">
+    <svg class="dlg-mancha" viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#aq-solto)"><circle cx="110" cy="90" r="70" fill="#C9667A" fill-opacity=".45"/><circle cx="70" cy="120" r="40" fill="#E8B062" fill-opacity=".4"/></g></svg>
+    <h3>Instalar no celular</h3>
+    <p style="position:relative;margin-bottom:10px">Coloca o site na tela inicial, com o ícone do lírio e em tela cheia, como um app.</p>
+    <div id="instalarTexto" style="position:relative"></div>
+    <div class="dlg-acoes"><button class="btn">Entendi</button></div>
+  </form>
+</dialog>
 
 <dialog id="dlg">
   <form id="dlgForm" novalidate>
@@ -620,14 +656,16 @@ const FORMS = {
     { k: 'genero', l: 'Gênero', t: 'text' },
     { k: 'onde', l: 'Onde assistir', t: 'text' },
     { k: 'status', l: 'Situação', t: 'select', o: [['quero', 'Quero assistir'], ['visto', 'Já assisti']] },
-    { k: 'data', l: 'Assisti em', t: 'date' } ] },
+    { k: 'data', l: 'Assisti em', t: 'date' },
+    { k: 'capa', t: 'hidden' } ] },
   livros: { nome: 'livro', campos: [
     { k: 'titulo', l: 'Título', t: 'text', req: 1, inteiro: 1 },
     { k: 'autor', l: 'Autor(a)', t: 'text', inteiro: 1 },
     { k: 'paginas', l: 'Total de páginas', t: 'number', req: 1 },
     { k: 'atual', l: 'Página atual', t: 'number' },
     { k: 'status', l: 'Situação', t: 'select', o: [['lendo', 'Lendo agora'], ['fila', 'Na fila'], ['lido', 'Lido']] },
-    { k: 'fim', l: 'Quero terminar até', t: 'date' } ] },
+    { k: 'fim', l: 'Quero terminar até', t: 'date' },
+    { k: 'capa', t: 'hidden' } ] },
   habitos: { nome: 'hábito', campos: [
     { k: 'nome', l: 'Hábito', t: 'text', req: 1, inteiro: 1 },
     { k: 'cor', l: 'Cor da tinta', t: 'select', inteiro: 1, o: [['#9E3046', 'Vinho'], ['#2F7FA8', 'Azul-água'], ['#4E6E42', 'Verde-musgo'], ['#C77D22', 'Ocre']] } ] },
@@ -642,6 +680,7 @@ function abrirDialogo(titulo, campos, valores, cb) {
     let inp;
     if (c.t === 'select') inp = `<select ${at}>${c.o.map(([val, lab]) => `<option value="${esc(val)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(lab)}</option>`).join('')}</select>`;
     else if (c.t === 'textarea') inp = `<textarea ${at}>${esc(v)}</textarea>`;
+    else if (c.t === 'hidden') return `<input type="hidden" ${at} value="${esc(v)}">`;
     else if (c.t === 'nota') inp = `<input type="hidden" ${at} value="${Number(v) || 0}"><div class="estrelas-input" data-k="${c.k}">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-v="${i}" aria-label="${i} estrela${i > 1 ? 's' : ''}"><svg viewBox="0 0 24 24"><path d="${ESTRELA}" fill="${i <= (Number(v) || 0) ? '#9E3046' : '#E6DAB4'}"/></svg></button>`).join('')}</div>`;
     else inp = `<input type="${c.t}" ${at} value="${esc(v)}" ${c.t === 'number' ? 'min="0" step="any" inputmode="decimal"' : ''}>`;
     return `<div class="campo ${c.inteiro ? 'inteiro' : ''}"><label for="f_${c.k}">${esc(c.l)}</label>${inp}</div>`;
@@ -684,6 +723,109 @@ function abrirForm(col, id, preset = {}) {
     else S[col].push(Object.assign({ id: uid(), feito: false }, preset, vals));
     aviso(item ? 'Alterações salvas' : 'Adicionado ✓');
   });
+  if (col === 'livros' || col === 'filmes') ligarSugestoes(col);
+}
+
+/* ================= Sugestões de livros e filmes (como no Acervo) =================
+ * Livros: Google Books + Open Library (sem chave). Filmes: Wikidata, com cartaz da Wikipédia (sem chave).
+ * Aparecem enquanto ela digita o título; tocar numa sugestão preenche o resto e guarda a capa (só o link). */
+const enc = encodeURIComponent;
+const getJSON = (u, ms = 9000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(u, { signal: c.signal }).then(r => r.ok ? r.json() : null).catch(() => null).finally(() => clearTimeout(t)); };
+const normal = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const nomes = a => { const vistos = new Set(); return (a || []).filter(n => { const k = normal(n).replace(/ /g, ''); if (vistos.has(k)) return false; vistos.add(k); return true; }).slice(0, 2).join(', '); };
+function ordenar(lista, q) {
+  const nq = normal(q), toks = nq.split(' ').filter(w => w.length > 1);
+  return lista.map((r, i) => { const t = normal(r.titulo), tudo = (t + ' ' + normal(r.autor)).split(' '); let p = toks.filter(w => tudo.includes(w)).length;
+    if (t === nq) p += 4; else if (t.startsWith(nq) || nq.startsWith(t)) p += 2; if (r.capa) p += 1.5; return [p, i, r]; })
+    .sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
+}
+async function buscarLivros(q) {
+  const [gb, ol] = await Promise.all([
+    getJSON('https://www.googleapis.com/books/v1/volumes?maxResults=10&printType=books&q=' + enc(q)),
+    getJSON('https://openlibrary.org/search.json?limit=15&lang=pt&fields=title,author_name,first_publish_year,cover_i,number_of_pages_median&q=' + enc(q))]);
+  if (!gb && !ol) throw new Error('sem rede');
+  const out = [], vistos = new Set(), add = r => { const k = normal(r.titulo + '|' + r.autor); if (r.titulo && !vistos.has(k)) { vistos.add(k); out.push(r); } };
+  for (const it of gb?.items || []) { const v = it.volumeInfo || {}, th = (v.imageLinks?.thumbnail || v.imageLinks?.smallThumbnail || '').replace(/^http:/, 'https:');
+    add({ titulo: v.title + (v.subtitle && v.title.length < 18 ? ': ' + v.subtitle : ''), autor: nomes(v.authors), ano: (v.publishedDate || '').slice(0, 4), paginas: v.pageCount || 0, capa: th.replace('&edge=curl', ''), mini: th, fonte: 'Google Books' }); }
+  for (const d of ol?.docs || []) add({ titulo: d.title, autor: nomes(d.author_name), ano: d.first_publish_year ? String(d.first_publish_year) : '', paginas: d.number_of_pages_median || 0,
+    capa: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '', mini: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '', fonte: 'Open Library' });
+  return ordenar(out, q).slice(0, 8);
+}
+const CLASSES_FILME = new Set(['Q11424', 'Q24869', 'Q202866', 'Q506240', 'Q226730', 'Q93204', 'Q20667187', 'Q17517379', 'Q24862', 'Q29168811', 'Q1054574', 'Q4765080']);
+async function buscarFilmes(q) {
+  const W = 'https://www.wikidata.org/w/api.php?format=json&origin=*&';
+  const s = await getJSON(W + 'action=wbsearchentities&type=item&limit=20&language=pt&uselang=pt&search=' + enc(q));
+  if (!s) throw new Error('sem rede');
+  const ids = (s.search || []).map(x => x.id); if (!ids.length) return [];
+  const e = (await getJSON(W + 'action=wbgetentities&props=claims|labels|descriptions|sitelinks&languages=pt|en|mul&sitefilter=enwiki|ptwiki&ids=' + ids.join('|')))?.entities || {};
+  const val = (x, p) => (x.claims?.[p] || []).map(c => c.mainsnak?.datavalue?.value).filter(Boolean);
+  const filmes = ids.map(id => e[id]).filter(x => x && (val(x, 'P31').some(v => CLASSES_FILME.has(v.id)) || /\bfilme\b/i.test(x.descriptions?.pt?.value || ''))).slice(0, 8);
+  if (!filmes.length) return [];
+  const outros = [...new Set(filmes.flatMap(f => [...val(f, 'P57').map(v => v.id), ...val(f, 'P136').slice(0, 1).map(v => v.id)]))].slice(0, 45);
+  const rot = outros.length ? (await getJSON(W + 'action=wbgetentities&props=labels&languages=pt|en|mul&ids=' + outros.join('|')))?.entities || {} : {};
+  const lab = x => x?.labels?.pt?.value || x?.labels?.mul?.value || x?.labels?.en?.value || '';
+  const cartazes = async (wiki, titulos) => { if (!titulos.length) return {};
+    const r = await getJSON(`https://${wiki}.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=500&pilicense=any&redirects=1&titles=` + titulos.map(enc).join('|'));
+    const m = {}; for (const p of Object.values(r?.query?.pages || {})) if (p.thumbnail) m[p.title] = p.thumbnail.source.split('?')[0];
+    for (const n of [...(r?.query?.normalized || []), ...(r?.query?.redirects || [])]) if (m[n.to]) m[n.from] = m[n.to]; return m; };
+  const en = await cartazes('en', filmes.map(f => f.sitelinks?.enwiki?.title).filter(Boolean));
+  const pt = await cartazes('pt', filmes.filter(f => !en[f.sitelinks?.enwiki?.title] && f.sitelinks?.ptwiki).map(f => f.sitelinks.ptwiki.title));
+  return ordenar(filmes.map(f => { const capa = en[f.sitelinks?.enwiki?.title] || pt[f.sitelinks?.ptwiki?.title] || '';
+    const gen = lab(rot[val(f, 'P136')[0]?.id]).replace(/^filme (de |do |da )?/i, '').replace(/ cinematogr[aá]fic[ao]$/i, '');
+    return { titulo: lab(f), autor: val(f, 'P57').map(v => lab(rot[v.id])).filter(Boolean).slice(0, 2).join(', '), ano: (val(f, 'P577')[0]?.time || '').slice(1, 5), genero: gen ? gen[0].toUpperCase() + gen.slice(1) : '', capa, mini: capa, fonte: 'Wikidata' }; }), q);
+}
+
+function ligarSugestoes(col) {
+  const livro = col === 'livros', tit = $('#f_titulo'), capaInp = $('#f_capa');
+  tit.setAttribute('autocomplete', 'off');
+  tit.setAttribute('role', 'combobox'); tit.setAttribute('aria-autocomplete', 'list'); tit.setAttribute('aria-controls', 'sugLista'); tit.setAttribute('aria-expanded', 'false');
+  tit.placeholder = livro ? 'Comece a digitar e escolha uma sugestão' : 'Comece a digitar e escolha uma sugestão';
+  tit.insertAdjacentHTML('afterend', `<ul class="sugestoes" id="sugLista" role="listbox" hidden></ul><div class="sug-st" id="sugSt" aria-live="polite"></div><div class="capa-escolhida" id="capaEsc" hidden></div>`);
+  const ul = $('#sugLista'), st = $('#sugSt'), caixa = $('#capaEsc');
+  let timer = 0, vez = 0, res = [], ativo = -1;
+  const mostraCapa = () => { const u = capaInp.value; caixa.hidden = !u;
+    caixa.innerHTML = u ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span>${livro ? 'Capa' : 'Cartaz'} guardada.</span><button type="button" id="tirarCapa">tirar</button>` : ''; };
+  const fecha = () => { ul.hidden = true; ativo = -1; tit.setAttribute('aria-expanded', 'false'); tit.removeAttribute('aria-activedescendant'); };
+  const marca = i => { ativo = i; ul.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-selected', j === i)); const b = ul.querySelectorAll('button')[i]; if (b) { b.scrollIntoView({ block: 'nearest' }); tit.setAttribute('aria-activedescendant', b.id); } };
+  const escolhe = i => {
+    const r = res[i]; if (!r) return;
+    const poe = (k, v) => { const el = $('#f_' + k); if (el && v) el.value = v; };
+    poe('titulo', r.titulo);
+    if (livro) { poe('autor', r.autor); poe('paginas', r.paginas || ''); }
+    else { poe('diretor', r.autor); poe('ano', r.ano); if (!$('#f_genero').value) poe('genero', r.genero); }
+    capaInp.value = r.capa || ''; mostraCapa(); fecha();
+    st.textContent = 'Preenchido com a sugestão. Confira e ajuste se precisar.';
+  };
+  const busca = async q => {
+    const minha = ++vez; st.textContent = 'Procurando sugestões…';
+    try {
+      const r = livro ? await buscarLivros(q) : await buscarFilmes(q);
+      if (minha !== vez || tit.value.trim() !== q) return;
+      res = r; ativo = -1;
+      if (!r.length) { fecha(); st.textContent = 'Nenhuma sugestão. Pode preencher à mão.'; return; }
+      ul.innerHTML = r.map((x, i) => `<li><button type="button" role="option" id="sug${i}" data-i="${i}" aria-selected="false">${x.mini ? `<img src="${esc(x.mini)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="sem">sem ${livro ? 'capa' : 'cartaz'}</span>`}<span><b>${esc(x.titulo)}</b><i>${esc([x.autor, x.ano, livro && x.paginas ? x.paginas + ' págs.' : ''].filter(Boolean).join(' · '))}</i></span></button></li>`).join('')
+        + `<li class="sug-fonte">sugestões: ${livro ? 'Google Books e Open Library' : 'Wikidata e Wikipédia'}</li>`;
+      ul.hidden = false; tit.setAttribute('aria-expanded', 'true'); st.textContent = '';
+    } catch (_) { if (minha === vez) { fecha(); st.textContent = 'Sem internet para sugerir agora. Pode preencher à mão.'; } }
+  };
+  tit.addEventListener('input', () => {
+    clearTimeout(timer); const q = tit.value.trim();
+    if (q.length < 3) { vez++; fecha(); st.textContent = ''; return; }
+    timer = setTimeout(() => busca(q), 380);
+  });
+  tit.addEventListener('keydown', e => {
+    if (ul.hidden) return;
+    const n = res.length;
+    if (e.key === 'ArrowDown') { e.preventDefault(); marca((ativo + 1) % n); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); marca((ativo - 1 + n) % n); }
+    else if (e.key === 'Enter' && ativo >= 0) { e.preventDefault(); escolhe(ativo); }
+    else if (e.key === 'Escape') { e.preventDefault(); fecha(); }
+  });
+  tit.addEventListener('blur', () => setTimeout(fecha, 180));
+  ul.addEventListener('mousedown', e => e.preventDefault());
+  ul.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) escolhe(Number(b.dataset.i)); });
+  caixa.addEventListener('click', e => { if (e.target.id === 'tirarCapa') { capaInp.value = ''; mostraCapa(); } });
+  mostraCapa();
 }
 
 /* ================= Componentes ================= */
@@ -914,7 +1056,7 @@ function cartaoLivro(l, i) {
     const d = diasAte(l.fim);
     ritmo = d > 0 ? `${Math.ceil(falta / d)} págs/dia para terminar até ${fmtCurta(l.fim)}` : d === 0 ? 'meta termina hoje!' : `meta venceu em ${fmtCurta(l.fim)}`;
   }
-  return `<div class="livro"><div class="capa">${capaLivro(i)}</div><div>
+  return `<div class="livro"><div class="capa">${capaLivro(i)}${l.capa ? `<img src="${esc(l.capa)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div><div>
     <div class="t">${esc(l.titulo)}</div><div class="a">${esc(l.autor || '')}</div>
     ${l.status !== 'fila' ? `<div class="barra agua" style="margin-top:8px"><span style="width:${pct}%"></span></div>
     <div class="meta"><span>pág. ${l.atual} de ${l.paginas} (${Math.round(pct)}%)</span><span>${ritmo}</span></div>` : `<div class="meta"><span>${l.paginas} páginas</span></div>`}
@@ -960,7 +1102,7 @@ function cartaoOpiniao(x, col) {
   const sub = ehLivro ? (x.autor || '') : [x.diretor, x.ano || ''].filter(Boolean).join(', ');
   const quando = ehLivro ? (x.terminado ? 'terminado em ' + fmtCurta(x.terminado) : '') : (x.data ? 'assistido em ' + fmtCurta(x.data) : '');
   return `<article class="opiniao" style="--cor:${cor}">${mancha(cor, .35)}
-    <div class="op-cab"><div><div class="op-t">${esc(x.titulo)}</div><div class="op-a">${esc(sub)}</div></div></div>
+    <div class="op-cab">${x.capa ? `<img class="op-capa" src="${esc(x.capa)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div><div class="op-t">${esc(x.titulo)}</div><div class="op-a">${esc(sub)}</div></div></div>
     ${x.nota ? estrelas(x.nota, 18) : '<span class="tag">sem nota</span>'}
     ${x.opiniao ? `<p>${esc(x.opiniao)}</p>` : `<p style="color:var(--tinta-2);font-style:italic">Ainda sem opinião.</p>`}
     ${x.citacao ? `<blockquote>“${esc(x.citacao)}”</blockquote>` : ''}
@@ -985,7 +1127,7 @@ function telaFilmes() {
   <div class="grade">
     <section class="cartao largo"><div class="cab"><h2>Quero assistir</h2>${btnNovo('filmes', 'Filme', { status: 'quero' })}</div>
       <div style="float:right;width:130px;margin:-6px -4px 0 8px">${CINEMA}</div>
-      ${lista(quero.map(f => `<div class="item"><div class="item-corpo"><strong>${esc(f.titulo)}</strong><small>${[f.diretor, f.ano || '', f.genero, f.onde ? 'onde: ' + f.onde : ''].filter(Boolean).map(esc).join(' · ') || '&nbsp;'}</small></div>
+      ${lista(quero.map(f => `<div class="item">${f.capa ? `<img class="mini-capa" src="${esc(f.capa)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div class="item-corpo"><strong>${esc(f.titulo)}</strong><small>${[f.diretor, f.ano || '', f.genero, f.onde ? 'onde: ' + f.onde : ''].filter(Boolean).map(esc).join(' · ') || '&nbsp;'}</small></div>
         <button class="btn peq" data-act="assisti" data-id="${f.id}">${IC.ok}Assisti</button>${acoes('filmes', f.id)}</div>`), 'A lista está vazia. Anote aqui o próximo filme que quer ver.')}</section>
     <section class="cartao largo"><div class="cab"><h2>Assistidos e opiniões</h2><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${filtroNota('filmes')}${btnNovo('filmes', 'Filme visto', { status: 'visto', data: hoje() })}</span></div>
       ${lista2.length ? `<div class="opinioes">${lista2.map(f => cartaoOpiniao(f, 'filmes')).join('')}</div>` : `<div class="vazio">${vistos.length ? 'Nenhum filme com essa nota.' : 'Quando marcar um filme como assistido, ele aparece aqui com a sua opinião.'}</div>`}</section>
@@ -1024,7 +1166,7 @@ function render() {
   $('#main').innerHTML = `<svg class="mancha-topo" viewBox="0 0 400 300" aria-hidden="true"><g filter="url(#aq-solto)"><ellipse cx="260" cy="120" rx="150" ry="100" fill="#E9B7A6" fill-opacity=".5"/><ellipse cx="330" cy="70" rx="80" ry="60" fill="#C9667A" fill-opacity=".35"/></g></svg>` + TELAS[tela]();
 }
 function ir(v) { tela = v; history.replaceState(null, '', '#' + v); render(); window.scrollTo({ top: 0 }); }
-document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => ir(b.dataset.view)));
+document.querySelectorAll('.nav-btn[data-view]').forEach(b => b.addEventListener('click', () => ir(b.dataset.view)));
 
 const ACOES = {
   novo: b => abrirForm(b.dataset.col, null, b.dataset.preset ? JSON.parse(b.dataset.preset) : {}),
@@ -1109,6 +1251,29 @@ $('#btnZerar').addEventListener('click', () => {
   if (!confirm('Apagar todos os dados (inclusive os exemplos) e começar do zero? Baixe uma cópia antes, se quiser guardar algo.')) return;
   S = vazio(); salvar(); render(); aviso('Tudo limpo. Bom recomeço!');
 });
+
+/* ================= Instalar como app (PWA, como no Acervo) ================= */
+let pedidoInstalar = null;
+const ehIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const instalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const btnInstalar = $('#btnInstalar');
+btnInstalar.hidden = instalado();
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; btnInstalar.hidden = false; });
+addEventListener('appinstalled', () => { pedidoInstalar = null; btnInstalar.hidden = true; aviso('App instalado 🌸'); });
+btnInstalar.addEventListener('click', async () => {
+  if (pedidoInstalar) {
+    pedidoInstalar.prompt();
+    const r = await pedidoInstalar.userChoice; pedidoInstalar = null;
+    if (r?.outcome === 'accepted') { btnInstalar.hidden = true; aviso('App instalado 🌸'); }
+    return;
+  }
+  $('#instalarTexto').innerHTML = ehIOS
+    ? '<ol class="instalar-passos"><li>Abra o site no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</li></ol>'
+    : '<ol class="instalar-passos"><li>Abra o site no <b>Chrome</b> (ou Edge).</li><li>Toque no menu <b>⋮</b>.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li></ol><p style="font-size:13px;color:var(--tinta-2)">No computador, o botão de instalar também aparece na barra de endereço.</p>';
+  $('#dlgInstalar').showModal();
+});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname)))
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
 render();
 </script>
