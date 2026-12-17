@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carla · Escritório &amp; Vida</title>
+<link rel="icon" id="favicon" type="image/svg+xml" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vinho:#9E3046; --vinho-esc:#74202F; --vinho-claro:#C9667A; --rosa:#F1D3D3;
+  --creme:#F7F1D6; --papel:#FFFCEF; --linha:#E6DAB4;
+  --tinta:#3A2328; --tinta-2:#6E555A;
+  --agua:#2F7FA8; --agua-claro:#CDE8F0; --ocre:#C77D22; --ocre-claro:#F6E0B5;
+  --musgo:#4E6E42; --musgo-claro:#DCE6CF;
+  --raio:16px;
+  --sombra:0 1px 0 rgba(58,35,40,.04), 0 8px 24px -12px rgba(58,35,40,.25);
+}
+*{box-sizing:border-box;font-variation-settings:"SOFT" 100,"WONK" 1}
+html,body{margin:0}
+body{
+  font-family:Figtree,system-ui,sans-serif; color:var(--tinta); font-size:15.5px; line-height:1.45;
+  background-color:var(--creme);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.33 0 0 0 0 0.2 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  min-height:100vh;
+}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;margin:0;color:var(--vinho-esc);letter-spacing:-.015em;line-height:1.1}
+h1{font-weight:900;letter-spacing:-.025em}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+
+/* ---------- Barra lateral ---------- */
+.lateral{
+  position:sticky;top:0;height:100vh;padding:28px 18px 20px;display:flex;flex-direction:column;gap:6px;
+  background:var(--vinho);color:var(--creme);overflow:hidden;
+}
+.lateral .manchas{position:absolute;inset:0;pointer-events:none;opacity:.9}
+.lateral>*:not(.manchas){position:relative}
+.marca{padding:0 10px 22px}
+.marca .nome{font-family:Fraunces,serif;font-size:50px;line-height:1;color:var(--creme);font-weight:900;letter-spacing:-.03em}
+.marca .sub{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:17px;color:#F3C9B5;margin-top:4px}
+.nav-btn{
+  display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-radius:12px;
+  background:transparent;color:var(--creme);cursor:pointer;text-align:left;font-weight:500;font-size:15.5px;
+  transition:background .15s;
+}
+.nav-btn svg{width:20px;height:20px;flex:none}
+.nav-btn:hover{background:rgba(247,241,214,.12)}
+.nav-btn[aria-current="page"]{background:var(--creme);color:var(--vinho-esc);font-weight:700}
+.nav-btn:focus-visible,.btn:focus-visible,.icone:focus-visible,.sub-btn:focus-visible{outline:2px solid var(--ocre);outline-offset:2px}
+.lateral .rodape{margin-top:auto;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.lateral .rodape button{background:none;border:0;color:#F3D9CF;text-align:left;padding:6px 14px;cursor:pointer;border-radius:8px}
+.lateral .rodape button:hover{background:rgba(247,241,214,.1);color:var(--creme)}
+
+/* ---------- Conteúdo ---------- */
+main{padding:34px clamp(18px,4vw,48px) 60px;position:relative;max-width:1280px;width:100%;overflow-x:clip;min-width:0}
+.topo{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px;position:relative}
+.topo h1{font-size:clamp(30px,3.6vw,42px);line-height:1.08}
+.topo .data{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:19px;color:var(--vinho);margin-bottom:6px}
+.topo p{margin:8px 0 0;color:var(--tinta-2);max-width:58ch}
+.topo .ilustra{width:clamp(120px,15vw,190px);flex:none;margin:-14px 0 -10px}
+
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.cartao{
+  background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:20px 20px 16px;
+  box-shadow:var(--sombra);position:relative;min-width:0;
+}
+.cartao h2{font-size:20px;display:flex;align-items:center;gap:10px}
+.cartao .cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cartao .cab small{color:var(--tinta-2)}
+.largo{grid-column:1/-1}
+
+.maxima{
+  background:linear-gradient(135deg,rgba(158,48,70,.06),rgba(199,125,34,.08));
+  border:1px dashed #D9B9A0;border-radius:var(--raio);padding:16px 20px;margin-bottom:22px;
+  display:flex;gap:14px;align-items:center
+}
+.maxima .lat{font-family:Fraunces,serif;font-style:italic;font-weight:700;font-size:21px;color:var(--vinho-esc)}
+.maxima .trad{color:var(--tinta-2);font-size:14px}
+
+/* números */
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.numero{background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;position:relative;overflow:hidden}
+.numero .v{font-family:Fraunces,serif;font-size:32px;font-weight:900;color:var(--vinho-esc);line-height:1.1;font-variant-numeric:tabular-nums}
+.numero .r{font-size:13.5px;color:var(--tinta-2)}
+.numero .mancha{position:absolute;right:-18px;top:-18px;width:80px;height:80px;opacity:.55}
+
+/* listas */
+.lista{display:flex;flex-direction:column}
+.item{display:flex;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid #EFE6C9}
+.item:first-child{border-top:0}
+.item-corpo{flex:1;min-width:0}
+.item-corpo strong{display:block;font-weight:600;overflow-wrap:break-word}
+.item-corpo small{color:var(--tinta-2);display:block;overflow-wrap:break-word}
+.item.feito .item-corpo strong{text-decoration:line-through;color:#A8969A;font-weight:500}
+.item-acoes{display:flex;gap:2px;opacity:.45;transition:opacity .15s}
+.item:hover .item-acoes,.item:focus-within .item-acoes{opacity:1}
+.icone{border:0;background:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;cursor:pointer;color:var(--tinta-2)}
+.icone:hover{background:#F1E7C8;color:var(--vinho)}
+.icone svg{width:17px;height:17px}
+
+.check{position:relative;width:24px;height:24px;flex:none;cursor:pointer}
+.check input{appearance:none;margin:0;width:24px;height:24px;border:2px solid var(--vinho-claro);border-radius:50% 46% 52% 48%;cursor:pointer;background:var(--papel);transition:.15s}
+.check input:checked{background:var(--vinho);border-color:var(--vinho)}
+.check input:checked+svg{opacity:1}
+.check svg{position:absolute;inset:4px;width:16px;height:16px;opacity:0;pointer-events:none;color:var(--creme)}
+.check input:focus-visible{outline:2px solid var(--ocre);outline-offset:2px}
+
+.chip{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;background:#EFE6C9;color:var(--tinta-2)}
+.chip.urg{background:var(--vinho);color:var(--creme)}
+.chip.aten{background:var(--ocre-claro);color:#7A4A0E}
+.chip.ok{background:var(--musgo-claro);color:#34502B}
+.chip.agua{background:var(--agua-claro);color:#1F5A78}
+.chip.vencido{background:#5A1424;color:#fff}
+.tag{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-2)}
+.tag.alta{color:var(--vinho)}
+
+/* opiniões */
+.opinioes{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.opiniao{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:16px 16px 12px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.opiniao::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cor,var(--vinho))}
+.opiniao .mancha{position:absolute;right:-22px;top:-22px;width:90px;height:90px;opacity:.4}
+.op-cab{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;position:relative}
+.op-t{font-family:Fraunces,serif;font-weight:800;font-size:18px;color:var(--vinho-esc);line-height:1.15}
+.op-a{font-size:13px;color:var(--tinta-2);font-style:italic}
+.opiniao p{margin:0;white-space:pre-line;font-size:14.5px;position:relative}
+.opiniao blockquote{margin:0;padding:8px 12px;border-radius:10px;background:var(--creme);font-family:Fraunces,serif;font-style:italic;font-size:14.5px;color:var(--vinho-esc);white-space:pre-line}
+.op-pe{display:flex;justify-content:space-between;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-top:auto;font-size:12.5px;color:var(--tinta-2)}
+.op-pe .item-acoes{opacity:1}
+.estrelas{display:inline-flex;gap:1px;flex:none}
+.estrelas svg{width:var(--tam,16px);height:var(--tam,16px)}
+.estrelas-input{display:flex;gap:4px}
+.estrelas-input button{border:0;background:none;padding:2px;cursor:pointer;border-radius:6px}
+.estrelas-input button svg{width:30px;height:30px}
+.estrelas-input button:focus-visible{outline:2px solid var(--ocre)}
+.filtro-chips{display:flex;gap:6px;flex-wrap:wrap}
+.filtro-chips button{border:1.5px solid var(--linha);background:var(--papel);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--tinta-2)}
+.filtro-chips button[aria-pressed="true"]{background:var(--vinho);border-color:var(--vinho);color:var(--creme)}
+.vazio{color:var(--tinta-2);font-family:Fraunces,serif;font-style:italic;font-size:16px;padding:8px 4px}
+
+/* botões */
+.btn{border:0;background:var(--vinho);color:var(--creme);padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px;font-size:14.5px}
+.btn:hover{background:var(--vinho-esc)}
+.btn.ghost{background:transparent;color:var(--vinho);border:1.5px solid var(--vinho-claro)}
+.btn.ghost:hover{background:var(--rosa)}
+.btn.peq{padding:6px 12px;font-size:13.5px;white-space:nowrap}
+.btn svg{width:16px;height:16px}
+
+/* sub-abas */
+.subabas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;border-bottom:1.5px solid var(--linha)}
+.sub-btn{border:0;background:none;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--tinta-2);border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.sub-btn[aria-selected="true"]{color:var(--vinho-esc);border-color:var(--vinho)}
+.sub-btn:hover{color:var(--vinho)}
+
+/* tabela */
+.tabela{width:100%;border-collapse:collapse;font-size:14.5px}
+.tabela th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta-2);font-weight:700;padding:8px 8px;border-bottom:1.5px solid var(--linha)}
+.tabela td{padding:10px 8px;border-bottom:1px solid #EFE6C9;vertical-align:middle}
+.tabela td.num,.tabela th.num{text-align:right;font-variant-numeric:tabular-nums}
+.rolagem{overflow-x:auto}
+
+/* barras de progresso aquareladas */
+.barra{height:12px;background:#EFE6C9;border-radius:999px;overflow:hidden;position:relative}
+.barra>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--vinho-claro),var(--vinho))}
+.barra.ocre>span{background:linear-gradient(90deg,#E8B062,var(--ocre))}
+.barra.agua>span{background:linear-gradient(90deg,#7CC3DD,var(--agua))}
+
+/* academia */
+.treino-escolha{display:flex;gap:8px;flex-wrap:wrap}
+.treino-escolha button{border:1.5px solid var(--vinho-claro);background:var(--papel);color:var(--vinho);border-radius:12px;padding:8px 18px;font-weight:700;cursor:pointer;font-family:Fraunces,serif;font-weight:800;font-size:17px}
+.treino-escolha button[aria-pressed="true"]{background:var(--vinho);color:var(--creme);border-color:var(--vinho)}
+.exercicio{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:14px 4px;border-top:1px solid #EFE6C9}
+.exercicio:first-child{border-top:0}
+.exercicio .nome{font-weight:700}
+.exercicio .det{color:var(--tinta-2);font-size:13.5px}
+.contador{display:flex;align-items:center;gap:8px}
+.contador .n{font-family:Fraunces,serif;font-size:26px;font-weight:900;min-width:54px;text-align:center;color:var(--vinho-esc);font-variant-numeric:tabular-nums}
+.contador .n small{font-size:14px;color:var(--tinta-2);font-weight:400}
+.redondo{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--vinho-claro);background:var(--papel);color:var(--vinho);font-size:20px;font-weight:700;cursor:pointer;display:grid;place-items:center;line-height:1}
+.redondo.cheio{background:var(--vinho);color:var(--creme);border-color:var(--vinho)}
+.redondo:hover{filter:brightness(.95)}
+.pingos{grid-column:1/-1;display:flex;gap:6px}
+.pingo{width:22px;height:22px}
+.semana-dots{display:flex;gap:10px;justify-content:space-between;margin:6px 0 12px}
+.semana-dots div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--tinta-2);font-weight:700}
+.semana-dots .gota{width:30px;height:30px}
+
+/* leituras */
+.livro{display:grid;grid-template-columns:54px 1fr;gap:14px;padding:14px 4px;border-top:1px solid #EFE6C9}
+.livro:first-child{border-top:0}
+.capa{width:54px;height:76px;border-radius:3px 7px 7px 3px;position:relative;overflow:hidden;box-shadow:inset 4px 0 0 rgba(0,0,0,.12)}
+.capa svg{position:absolute;inset:0;width:100%;height:100%}
+.livro .t{font-family:Fraunces,serif;font-weight:800;font-size:18px;color:var(--vinho-esc)}
+.livro .a{color:var(--tinta-2);font-size:13.5px;font-style:italic}
+.livro .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--tinta-2);margin-top:6px;flex-wrap:wrap}
+.livro .acoes{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+
+/* hábitos */
+.habitos{width:100%;border-collapse:separate;border-spacing:0 6px}
+.habitos th{font-size:12px;color:var(--tinta-2);font-weight:700;text-align:center;padding:2px}
+.habitos th.hoje{color:var(--vinho)}
+.habitos td{text-align:center;padding:0}
+.habitos td:first-child{text-align:left;font-weight:600;padding-right:10px}
+.gota-btn{width:36px;height:36px;border:0;background:none;cursor:pointer;padding:0;display:inline-grid;place-items:center}
+.gota-btn svg{width:32px;height:32px}
+.gota-btn:disabled{cursor:default;opacity:.35}
+
+/* agenda */
+.cal-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-topo h2{font-size:24px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .ds{font-size:12px;font-weight:700;color:var(--tinta-2);text-align:center;padding-bottom:4px;text-transform:uppercase}
+.dia{min-height:92px;background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:6px 7px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.dia:hover{border-color:var(--vinho-claro)}
+.dia.fora{opacity:.4}
+.dia.hoje{border:2px solid var(--vinho)}
+.dia.sel{background:#FBEBDD}
+.dia .d{font-weight:700;font-size:13.5px}
+.dia .ev{font-size:11.5px;line-height:1.25;padding:1px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.prazo{background:var(--vinho);color:var(--creme)}
+.ev.aud{background:var(--agua-claro);color:#1F5A78}
+.ev.tar{background:var(--ocre-claro);color:#7A4A0E}
+.ev.liv{background:var(--musgo-claro);color:#34502B}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--tinta-2);margin-top:12px}
+.legenda span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:currentColor}
+
+/* diálogo */
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,94vw);background:var(--papel);color:var(--tinta);box-shadow:0 30px 80px -20px rgba(58,35,40,.5)}
+dialog::backdrop{background:rgba(58,35,40,.42);backdrop-filter:blur(2px)}
+dialog form{padding:24px 24px 20px;position:relative;overflow:hidden}
+dialog h3{font-size:23px;margin-bottom:16px;position:relative}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;position:relative}
+.campo{display:flex;flex-direction:column;gap:5px}
+.campo.inteiro{grid-column:1/-1}
+.campo label{font-size:13px;font-weight:700;color:var(--tinta-2)}
+.campo input,.campo select,.campo textarea{border:1.5px solid var(--linha);border-radius:10px;padding:9px 11px;background:#fff;width:100%}
+.campo textarea{min-height:70px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--vinho-claro);box-shadow:0 0 0 3px rgba(158,48,70,.15)}
+.dlg-acoes{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;position:relative}
+.dlg-mancha{position:absolute;right:-40px;top:-50px;width:200px;opacity:.5;pointer-events:none}
+
+.aviso{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--tinta);color:var(--creme);padding:11px 20px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;font-weight:600;z-index:50}
+.aviso.on{opacity:1;transform:translate(-50%,0)}
+
+.mancha-topo{position:absolute;right:-40px;top:-60px;width:420px;opacity:.35;pointer-events:none;z-index:0}
+main>*{position:relative;z-index:1}
+main>.mancha-topo{z-index:0;position:absolute}
+
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .lateral{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:4px;overflow-x:auto;z-index:20}
+  .marca{padding:0 10px 0 4px}
+  .marca .nome{font-size:28px}.marca .sub{display:none}
+  .nav-btn{width:auto;white-space:nowrap;padding:9px 12px}
+  .nav-btn span{display:none}
+  .lateral .rodape{display:none}
+  .topo{flex-direction:column-reverse;align-items:flex-start}
+  .topo .ilustra{width:110px;margin:0}
+  .campos{grid-template-columns:1fr}
+  .grade{grid-template-columns:minmax(0,1fr)!important}
+  .exercicio{grid-template-columns:1fr}
+  .dia{min-height:58px}.dia .ev{font-size:0;height:6px;padding:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Filtros de aquarela usados nas ilustrações -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="aq" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="7" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="12" xChannelSelector="R" yChannelSelector="G" result="desl"/>
+      <feGaussianBlur in="desl" stdDeviation="0.7" result="suave"/>
+      <feMorphology in="suave" operator="erode" radius="2.2" result="miolo"/>
+      <feComposite in="suave" in2="miolo" operator="out" result="borda"/>
+      <feGaussianBlur in="borda" stdDeviation="0.9" result="borda2"/>
+      <feMerge><feMergeNode in="suave"/><feMergeNode in="borda2"/></feMerge>
+    </filter>
+    <filter id="aq-solto" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="3" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="38" xChannelSelector="R" yChannelSelector="G" result="desl"/>
+      <feGaussianBlur in="desl" stdDeviation="2.4" result="suave"/>
+      <feMorphology in="suave" operator="erode" radius="3" result="miolo"/>
+      <feComposite in="suave" in2="miolo" operator="out" result="borda"/>
+      <feGaussianBlur in="borda" stdDeviation="1.6" result="borda2"/>
+      <feMerge><feMergeNode in="suave"/><feMergeNode in="borda2"/></feMerge>
+    </filter>
+    <filter id="borda-aq" x="-5%" y="-40%" width="110%" height="180%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="3"/>
+    </filter>
+    <filter id="tinta" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="9" result="r"/>
+      <feDisplacementMap in="SourceGraphic" in2="r" scale="1.6"/>
+    </filter>
+    <radialGradient id="gPetala" cx="100" cy="100" r="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6D98C"/>
+      <stop offset=".38" stop-color="#EFA56A"/>
+      <stop offset=".7" stop-color="#D2546A"/>
+      <stop offset="1" stop-color="#9E3046"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div class="app">
+  <nav class="lateral" aria-label="Menu principal">
+    <svg class="manchas" viewBox="0 0 250 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g filter="url(#aq-solto)">
+        <ellipse cx="210" cy="90" rx="110" ry="80" fill="#C9475E" fill-opacity=".55"/>
+        <ellipse cx="30" cy="420" rx="90" ry="120" fill="#74202F" fill-opacity=".5"/>
+        <ellipse cx="220" cy="700" rx="120" ry="90" fill="#D98A5A" fill-opacity=".28"/>
+        <ellipse cx="120" cy="250" rx="60" ry="40" fill="#F7F1D6" fill-opacity=".08"/>
+      </g>
+    </svg>
+    <div class="marca">
+      <div class="nome">Carla</div>
+      <div class="sub">escritório &amp; vida</div>
+    </div>
+    <button class="nav-btn" data-view="hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span>Hoje</span></button>
+    <button class="nav-btn" data-view="escritorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M7 21h10M4 7h16M4 7l-2.5 6a3 3 0 0 0 5 0L4 7zM20 7l-2.5 6a3 3 0 0 0 5 0L20 7z"/></svg><span>Escritório</span></button>
+    <button class="nav-btn" data-view="pessoal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.6 12 21 12 21z"/></svg><span>Vida pessoal</span></button>
+    <button class="nav-btn" data-view="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></button>
+    <div class="rodape">
+      <button id="btnExportar">Baixar cópia de segurança</button>
+      <button id="btnImportar">Restaurar cópia</button>
+      <button id="btnZerar">Apagar exemplos e começar do zero</button>
+      <input type="file" id="arqImportar" accept="application/json" hidden>
+    </div>
+  </nav>
+
+  <main id="main"></main>
+</div>
+
+<dialog id="dlg">
+  <form id="dlgForm" novalidate>
+    <svg class="dlg-mancha" viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#aq-solto)"><circle cx="110" cy="90" r="70" fill="#C9667A" fill-opacity=".45"/><circle cx="70" cy="120" r="40" fill="#E8B062" fill-opacity=".4"/></g></svg>
+    <h3 id="dlgTitulo"></h3>
+    <div id="dlgCampos" class="campos"></div>
+    <div class="dlg-acoes">
+      <button type="button" class="btn ghost" id="dlgCancelar">Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+/* ================= Utilidades ================= */
+const CHAVE = 'carla-gestao-v1';
+const $ = s => document.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const hoje = () => iso(new Date());
+const somaDias = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const diasAte = s => Math.round((parse(s) - parse(hoje())) / 864e5);
+const inicioSemana = s => { const d = parse(s); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return iso(d); };
+const fmtCurta = s => s ? parse(s).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '') : '';
+const fmtSemana = s => parse(s).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' }).replace(/\./g, '');
+const porData = (a, b) => (a.data || '9999').localeCompare(b.data || '9999') || (a.hora || '').localeCompare(b.hora || '');
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+
+function aviso(txt) {
+  const el = $('#aviso'); el.textContent = txt; el.classList.add('on');
+  clearTimeout(aviso.t); aviso.t = setTimeout(() => el.classList.remove('on'), 2200);
+}
+
+function prazoChip(data) {
+  if (!data) return '';
+  const d = diasAte(data);
+  if (d < 0) return `<span class="chip vencido">venceu há ${-d} d</span>`;
+  if (d === 0) return `<span class="chip urg">hoje</span>`;
+  if (d === 1) return `<span class="chip urg">amanhã</span>`;
+  if (d <= 3) return `<span class="chip urg">em ${d} dias</span>`;
+  if (d <= 7) return `<span class="chip aten">em ${d} dias</span>`;
+  return `<span class="chip">${fmtCurta(data)}</span>`;
+}
+
+/* ================= Ícones ================= */
+const IC = {
+  mais: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  lapis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
+  lixo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  esq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  dir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>',
+};
+
+/* ================= Ilustrações em aquarela ================= */
+const LIRIO = (() => {
+  const angs = [0, 58, 122, 180, 236, 300];
+  const petala = (a, i) => `<path transform="rotate(${a} 100 100)" d="M100 100 C 76 74, 79 36, ${i % 2 ? 103 : 99} ${i % 2 ? 12 : 5} C 123 35, 122 74, 100 100Z"/>`;
+  const pintas = [];
+  angs.forEach((a, i) => { for (let k = 0; k < 4; k++) { const r = 22 + k * 9 + (i % 2) * 3, ang = (a - 90 + (k % 2 ? 5 : -5)) * Math.PI / 180; pintas.push(`<ellipse cx="${(100 + r * Math.cos(ang)).toFixed(1)}" cy="${(100 + r * Math.sin(ang)).toFixed(1)}" rx="1.6" ry="2.4" transform="rotate(${a} ${(100 + r * Math.cos(ang)).toFixed(1)} ${(100 + r * Math.sin(ang)).toFixed(1)})"/>`); } });
+  const estames = [15, 75, 135, 195, 255, 315].map(a => { const r = 44, x = 100 + r * Math.cos((a - 90) * Math.PI / 180), y = 100 + r * Math.sin((a - 90) * Math.PI / 180); return `<path d="M100 100 Q ${(100 + x) / 2 + 4} ${(100 + y) / 2 - 4} ${x.toFixed(1)} ${y.toFixed(1)}"/><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.6" ry="5" fill="#5A1424" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join('');
+  return `<svg class="ilustra" viewBox="0 0 200 200" aria-hidden="true">
+    <g filter="url(#aq-solto)"><ellipse cx="104" cy="106" rx="86" ry="80" fill="#F1D3D3" fill-opacity=".55"/></g>
+    <g filter="url(#aq)" fill="url(#gPetala)" fill-opacity=".82">${angs.map(petala).join('')}</g>
+    <g filter="url(#aq)"><circle cx="100" cy="100" r="22" fill="#F6D98C" fill-opacity=".7"/></g>
+    <g filter="url(#tinta)" fill="none" stroke="#4A1A24" stroke-opacity=".6" stroke-width="1.1" stroke-linecap="round">${angs.map(petala).join('')}
+      ${angs.map(a => `<path transform="rotate(${a} 100 100)" d="M100 92 Q 98 60 100 26"/>`).join('')}</g>
+    <g fill="#7A2236" fill-opacity=".65">${pintas.join('')}</g>
+    <g stroke="#6B2A33" stroke-width="1.1" fill="none" stroke-linecap="round">${estames}</g>
+  </svg>`;
+})();
+
+/* Favicon: o mesmo lírio, com os filtros de aquarela embutidos */
+(() => {
+  const defs = document.querySelector('svg defs').innerHTML;
+  const flor = LIRIO
+    .replace('<svg class="ilustra" viewBox="0 0 200 200" aria-hidden="true">', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 208 208"><defs>${defs}</defs>`)
+    .replace(/<g filter="url\(#aq-solto\)"><ellipse[^>]*\/><\/g>/, '');
+  $('#favicon').href = 'data:image/svg+xml,' + encodeURIComponent(flor);
+})();
+
+const CAIAQUE = `<svg class="ilustra" viewBox="0 0 240 170" aria-hidden="true">
+  <g filter="url(#aq-solto)">
+    <ellipse cx="122" cy="86" rx="112" ry="74" fill="#7CC3DD" fill-opacity=".5"/>
+    <ellipse cx="88" cy="74" rx="58" ry="44" fill="#2F7FA8" fill-opacity=".38"/>
+    <ellipse cx="176" cy="110" rx="48" ry="28" fill="#CDE8F0" fill-opacity=".7"/>
+  </g>
+  <g transform="rotate(-58 120 86)">
+    <g filter="url(#aq)">
+      <path transform="translate(-9 6)" d="M120 24 C 137 48, 139 112, 120 146 C 101 112, 103 48, 120 24Z" fill="#1F5F80" fill-opacity=".45"/>
+      <path d="M120 24 C 137 48, 139 112, 120 146 C 101 112, 103 48, 120 24Z" fill="#E9A13B" fill-opacity=".9"/>
+      <path d="M120 38 C 130 56, 131 104, 120 132 C 110 104, 111 56, 120 38Z" fill="#F6D27A" fill-opacity=".55"/>
+      <ellipse cx="120" cy="90" rx="10" ry="15" fill="#8A4A2B" fill-opacity=".75"/>
+      <circle cx="120" cy="86" r="7.5" fill="#3A2328" fill-opacity=".85"/>
+    </g>
+    <path filter="url(#tinta)" d="M120 24 C 137 48, 139 112, 120 146 C 101 112, 103 48, 120 24Z" fill="none" stroke="#6B3A1C" stroke-opacity=".55" stroke-width="1.1"/>
+    <line x1="78" y1="80" x2="162" y2="96" stroke="#C9B48A" stroke-width="2.6" stroke-linecap="round"/>
+    <g filter="url(#aq)" fill="#2F55A4" fill-opacity=".85">
+      <ellipse cx="74" cy="79" rx="11" ry="4.5" transform="rotate(10 74 79)"/>
+      <ellipse cx="166" cy="97" rx="11" ry="4.5" transform="rotate(10 166 97)"/>
+    </g>
+  </g>
+</svg>`;
+
+const BALANCA = `<svg class="ilustra" viewBox="0 0 170 150" aria-hidden="true">
+  <g filter="url(#aq-solto)"><ellipse cx="86" cy="80" rx="78" ry="64" fill="#F1D3D3" fill-opacity=".55"/></g>
+  <g filter="url(#aq)">
+    <path d="M12 82 Q 33 106 54 82Z" fill="#9E3046" fill-opacity=".75"/>
+    <path d="M116 76 Q 137 100 158 76Z" fill="#C77D22" fill-opacity=".7"/>
+    <path d="M60 136 Q 85 118 110 136Z" fill="#9E3046" fill-opacity=".6"/>
+    <circle cx="85" cy="22" r="7" fill="#E8B062" fill-opacity=".8"/>
+  </g>
+  <g filter="url(#tinta)" fill="none" stroke="#3A2328" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M85 29 V 132"/><path d="M60 136 Q 85 118 110 136Z"/>
+    <path d="M30 40 L 140 34"/><circle cx="85" cy="22" r="7"/>
+    <path d="M30 40 L 14 82 M30 40 L 52 82 M140 34 L 118 76 M140 34 L 156 76"/>
+    <path d="M12 82 Q 33 106 54 82Z"/><path d="M116 76 Q 137 100 158 76Z"/>
+  </g>
+</svg>`;
+
+const ESTRELA = 'M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.6l-5.6 3.2 1.3-6.2L3 9.3l6.3-.7z';
+const estrelas = (n, tam = 16) => `<span class="estrelas" style="--tam:${tam}px" role="img" aria-label="${n || 0} de 5 estrelas">${[1, 2, 3, 4, 5].map(i => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ESTRELA}" fill="${i <= (n || 0) ? '#9E3046' : '#E6DAB4'}" ${i <= (n || 0) ? 'filter="url(#borda-aq)"' : ''}/></svg>`).join('')}</span>`;
+
+const CINEMA = `<svg class="ilustra" viewBox="0 0 170 140" aria-hidden="true">
+  <g filter="url(#aq-solto)"><ellipse cx="85" cy="76" rx="80" ry="60" fill="#F6E0B5" fill-opacity=".7"/></g>
+  <g filter="url(#aq)">
+    <rect x="34" y="58" width="104" height="62" rx="5" fill="#3A2328" fill-opacity=".82"/>
+    <rect x="32" y="40" width="108" height="16" rx="3" fill="#9E3046" fill-opacity=".85" transform="rotate(-12 32 56)"/>
+    <circle cx="68" cy="89" r="12" fill="#E8B062" fill-opacity=".7"/>
+    <circle cx="104" cy="89" r="12" fill="#C9667A" fill-opacity=".7"/>
+  </g>
+  <g filter="url(#tinta)" fill="none" stroke="#3A2328" stroke-opacity=".7" stroke-width="1.3" stroke-linejoin="round">
+    <rect x="34" y="58" width="104" height="62" rx="5"/>
+    <g transform="rotate(-12 32 56)"><rect x="32" y="40" width="108" height="16" rx="3"/><path d="M48 40 L 58 56 M70 40 L 80 56 M92 40 L 102 56 M114 40 L 124 56" stroke="#F7F1D6" stroke-opacity=".9" stroke-width="3"/></g>
+  </g>
+</svg>`;
+
+const LIVROS = `<svg class="ilustra" viewBox="0 0 170 140" aria-hidden="true">
+  <g filter="url(#aq-solto)"><ellipse cx="85" cy="78" rx="80" ry="58" fill="#DCE6CF" fill-opacity=".7"/></g>
+  <g filter="url(#aq)">
+    <rect x="30" y="98" width="112" height="20" rx="3" fill="#9E3046" fill-opacity=".8"/>
+    <rect x="38" y="77" width="98" height="20" rx="3" fill="#4E6E42" fill-opacity=".75" transform="rotate(-3 87 87)"/>
+    <rect x="34" y="57" width="104" height="19" rx="3" fill="#C77D22" fill-opacity=".75" transform="rotate(2 86 66)"/>
+    <path d="M70 56 C 70 30, 104 30, 104 56" fill="#F6D98C" fill-opacity=".6"/>
+  </g>
+  <g filter="url(#tinta)" fill="none" stroke="#3A2328" stroke-opacity=".6" stroke-width="1.2">
+    <rect x="30" y="98" width="112" height="20" rx="3"/><path d="M44 104 H 128 M44 112 H 110"/>
+    <rect x="38" y="77" width="98" height="20" rx="3" transform="rotate(-3 87 87)"/>
+    <rect x="34" y="57" width="104" height="19" rx="3" transform="rotate(2 86 66)"/>
+    <path d="M87 28 V 50 M80 36 Q 87 30 94 36"/>
+  </g>
+</svg>`;
+
+const mancha = (cor, op = .5, seed = 0) => `<svg class="mancha" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#aq-solto)"><circle cx="${50 + seed}" cy="50" r="34" fill="${cor}" fill-opacity="${op}"/></g></svg>`;
+const gota = (cor, cheia) => `<svg viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#aq)"><circle cx="20" cy="20" r="${cheia ? 14 : 12}" fill="${cheia ? cor : '#E6DAB4'}" fill-opacity="${cheia ? .85 : .55}"/></g></svg>`;
+const capaLivro = (i) => { const cores = ['#9E3046', '#4E6E42', '#2F7FA8', '#C77D22', '#74202F']; const c = cores[i % cores.length];
+  return `<svg viewBox="0 0 54 76" preserveAspectRatio="none"><rect width="54" height="76" fill="${c}" fill-opacity=".85"/><g filter="url(#aq-solto)"><circle cx="${20 + i * 7 % 20}" cy="${30 + i * 11 % 30}" r="18" fill="#F7F1D6" fill-opacity=".28"/></g></svg>`; };
+
+/* ================= Dados ================= */
+function exemplo() {
+  const t = hoje(), d = n => somaDias(t, n);
+  const fA = [uid(), uid(), uid(), uid()];
+  return {
+    versao: 1,
+    tarefas: [
+      { id: uid(), titulo: 'Revisar petição inicial do Sr. João', area: 'trabalho', data: t, prioridade: 'alta', feito: false },
+      { id: uid(), titulo: 'Juntar procuração no processo da Maria', area: 'trabalho', data: d(1), prioridade: 'media', feito: false },
+      { id: uid(), titulo: 'Retornar ligação da cliente Ana', area: 'trabalho', data: t, prioridade: 'baixa', feito: false },
+      { id: uid(), titulo: 'Comprar papel de aquarela 300 g', area: 'pessoal', data: t, prioridade: 'baixa', feito: false },
+      { id: uid(), titulo: 'Marcar dentista', area: 'pessoal', data: d(3), prioridade: 'media', feito: false },
+    ],
+    prazos: [
+      { id: uid(), descricao: 'Contestação', processo: '0801234-56.2026.8.18.0140', cliente: 'Maria Souza', tribunal: 'TJPI · 3ª Vara Cível', data: d(2), feito: false },
+      { id: uid(), descricao: 'Recurso inominado', processo: '0012345-11.2026.8.18.0001', cliente: 'João Pereira', tribunal: 'JECC', data: d(6), feito: false },
+      { id: uid(), descricao: 'Manifestação sobre o laudo', processo: '0805678-90.2026.8.18.0140', cliente: 'Ana Lima', tribunal: 'TJPI · 1ª Vara de Família', data: d(12), feito: false },
+    ],
+    audiencias: [
+      { id: uid(), tipo: 'Reunião com cliente', cliente: 'Ana Lima', processo: '', data: t, hora: '15:30', local: 'Escritório' },
+      { id: uid(), tipo: 'Audiência de conciliação', cliente: 'João Pereira', processo: '0012345-11.2026.8.18.0001', data: d(1), hora: '10:00', local: 'Juizado Especial Cível' },
+      { id: uid(), tipo: 'Audiência de instrução', cliente: 'Maria Souza', processo: '0801234-56.2026.8.18.0140', data: d(9), hora: '09:00', local: 'Fórum · sala 4' },
+    ],
+    clientes: [
+      { id: uid(), nome: 'Maria Souza', contato: '(86) 9 9999-0001', area: 'Cível', processo: '0801234-56.2026.8.18.0140', obs: '' },
+      { id: uid(), nome: 'João Pereira', contato: '(86) 9 9999-0002', area: 'Consumidor', processo: '0012345-11.2026.8.18.0001', obs: '' },
+      { id: uid(), nome: 'Ana Lima', contato: '(86) 9 9999-0003', area: 'Família', processo: '0805678-90.2026.8.18.0140', obs: 'Prefere contato por WhatsApp' },
+    ],
+    ficha: [
+      { id: fA[0], treino: 'A', nome: 'Agachamento livre', series: 4, reps: '10', carga: '30 kg' },
+      { id: fA[1], treino: 'A', nome: 'Leg press', series: 4, reps: '12', carga: '80 kg' },
+      { id: fA[2], treino: 'A', nome: 'Cadeira extensora', series: 3, reps: '12', carga: '25 kg' },
+      { id: fA[3], treino: 'A', nome: 'Stiff com halteres', series: 3, reps: '10', carga: '2×10 kg' },
+      { id: uid(), treino: 'B', nome: 'Supino com halteres', series: 4, reps: '10', carga: '2×8 kg' },
+      { id: uid(), treino: 'B', nome: 'Remada baixa', series: 4, reps: '12', carga: '30 kg' },
+      { id: uid(), treino: 'B', nome: 'Desenvolvimento', series: 3, reps: '10', carga: '2×6 kg' },
+      { id: uid(), treino: 'B', nome: 'Tríceps na corda', series: 3, reps: '12', carga: '15 kg' },
+      { id: uid(), treino: 'C', nome: 'Elevação pélvica', series: 4, reps: '12', carga: '40 kg' },
+      { id: uid(), treino: 'C', nome: 'Cadeira abdutora', series: 3, reps: '15', carga: '35 kg' },
+      { id: uid(), treino: 'C', nome: 'Panturrilha em pé', series: 4, reps: '15', carga: '20 kg' },
+      { id: uid(), treino: 'C', nome: 'Prancha', series: 3, reps: '40 s', carga: '' },
+    ],
+    treinoAtual: 'A',
+    metaSemanal: 4,
+    serieDia: { data: t, c: {} },
+    treinos: [
+      { id: uid(), data: d(-2), treino: 'C', series: 14 },
+      { id: uid(), data: d(-4), treino: 'B', series: 14 },
+    ],
+    livros: [
+      { id: uid(), titulo: 'Dom Casmurro', autor: 'Machado de Assis', paginas: 256, atual: 84, meta: 20, fim: d(14), status: 'lendo' },
+      { id: uid(), titulo: 'O Processo', autor: 'Franz Kafka', paginas: 288, atual: 0, meta: 20, fim: '', status: 'fila' },
+      { id: uid(), titulo: 'Memórias Póstumas de Brás Cubas', autor: 'Machado de Assis', paginas: 240, atual: 240, meta: 20, fim: '', status: 'lido', terminado: d(-20), nota: 5, opiniao: '(Exemplo) O narrador defunto é genial: ironia do começo ao fim. Quero reler daqui a uns anos.', citacao: 'Ao verme que primeiro roeu as frias carnes do meu cadáver dedico como saudosa lembrança estas memórias póstumas.' },
+    ],
+    leituraLog: [{ data: d(-1), paginas: 18 }, { data: d(-3), paginas: 25 }],
+    filmes: [
+      { id: uid(), titulo: 'Central do Brasil', diretor: 'Walter Salles', ano: 1998, onde: '', genero: 'Drama', status: 'visto', data: d(-6), nota: 5, opiniao: '(Exemplo) Chorei no final. A Fernanda Montenegro carrega o filme inteiro.', citacao: '' },
+      { id: uid(), titulo: '12 Homens e uma Sentença', diretor: 'Sidney Lumet', ano: 1957, onde: '', genero: 'Drama de tribunal', status: 'quero', data: '', nota: 0, opiniao: '', citacao: '' },
+      { id: uid(), titulo: 'Ainda Estou Aqui', diretor: 'Walter Salles', ano: 2024, onde: '', genero: 'Drama', status: 'quero', data: '', nota: 0, opiniao: '', citacao: '' },
+    ],
+    habitos: [
+      { id: 'h1', nome: 'Beber 2 L de água', cor: '#2F7FA8' },
+      { id: 'h2', nome: 'Pintar um pouquinho', cor: '#9E3046' },
+      { id: 'h3', nome: 'Ler 20 páginas', cor: '#4E6E42' },
+      { id: 'h4', nome: 'Dormir antes das 23 h', cor: '#C77D22' },
+    ],
+    habitoLog: { [d(-1)]: ['h1', 'h3'], [d(-2)]: ['h1', 'h2', 'h4'] },
+  };
+}
+
+function vazio() {
+  return { versao: 1, tarefas: [], prazos: [], audiencias: [], clientes: [], ficha: [], treinoAtual: 'A', metaSemanal: 4,
+    serieDia: { data: hoje(), c: {} }, treinos: [], livros: [], leituraLog: [], filmes: [], habitos: [], habitoLog: {} };
+}
+
+let S;
+try { S = JSON.parse(localStorage.getItem(CHAVE)); } catch (e) { S = null; }
+if (!S || !S.versao) S = exemplo();
+S = Object.assign(vazio(), S);
+const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(S));
+salvar();
+
+/* ================= Formulários ================= */
+const OPC_AREA_JUR = ['Cível', 'Família', 'Trabalhista', 'Previdenciário', 'Consumidor', 'Criminal', 'Tributário', 'Outra'].map(x => [x, x]);
+const FORMS = {
+  tarefas: { nome: 'tarefa', campos: [
+    { k: 'titulo', l: 'O que fazer', t: 'text', req: 1, inteiro: 1 },
+    { k: 'area', l: 'Área', t: 'select', o: [['trabalho', 'Escritório'], ['pessoal', 'Vida pessoal']] },
+    { k: 'prioridade', l: 'Prioridade', t: 'select', o: [['alta', 'Alta'], ['media', 'Média'], ['baixa', 'Baixa']] },
+    { k: 'data', l: 'Para quando', t: 'date' },
+    { k: 'notas', l: 'Observações', t: 'textarea', inteiro: 1 } ] },
+  prazos: { nome: 'prazo', campos: [
+    { k: 'descricao', l: 'Providência (ex.: contestação, recurso)', t: 'text', req: 1, inteiro: 1 },
+    { k: 'data', l: 'Data fatal', t: 'date', req: 1 },
+    { k: 'cliente', l: 'Cliente', t: 'text' },
+    { k: 'processo', l: 'Nº do processo', t: 'text', inteiro: 1 },
+    { k: 'tribunal', l: 'Tribunal / vara', t: 'text', inteiro: 1 } ] },
+  audiencias: { nome: 'compromisso', campos: [
+    { k: 'tipo', l: 'Tipo', t: 'select', inteiro: 1, o: ['Audiência de conciliação', 'Audiência de instrução', 'Audiência de julgamento', 'Sessão de julgamento', 'Reunião com cliente', 'Diligência', 'Outro'].map(x => [x, x]) },
+    { k: 'data', l: 'Data', t: 'date', req: 1 },
+    { k: 'hora', l: 'Hora', t: 'time' },
+    { k: 'cliente', l: 'Cliente', t: 'text' },
+    { k: 'processo', l: 'Nº do processo', t: 'text' },
+    { k: 'local', l: 'Local ou link', t: 'text', inteiro: 1 } ] },
+  clientes: { nome: 'cliente', campos: [
+    { k: 'nome', l: 'Nome', t: 'text', req: 1, inteiro: 1 },
+    { k: 'contato', l: 'Telefone / e-mail', t: 'text' },
+    { k: 'area', l: 'Área', t: 'select', o: OPC_AREA_JUR },
+    { k: 'processo', l: 'Nº do processo', t: 'text', inteiro: 1 },
+    { k: 'obs', l: 'Observações', t: 'textarea', inteiro: 1 } ] },
+  ficha: { nome: 'exercício', campos: [
+    { k: 'nome', l: 'Exercício', t: 'text', req: 1, inteiro: 1 },
+    { k: 'treino', l: 'Treino', t: 'select', o: [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D']] },
+    { k: 'series', l: 'Séries', t: 'number', req: 1 },
+    { k: 'reps', l: 'Repetições', t: 'text' },
+    { k: 'carga', l: 'Carga', t: 'text' } ] },
+  filmes: { nome: 'filme', campos: [
+    { k: 'titulo', l: 'Título', t: 'text', req: 1, inteiro: 1 },
+    { k: 'diretor', l: 'Direção', t: 'text' },
+    { k: 'ano', l: 'Ano', t: 'number' },
+    { k: 'genero', l: 'Gênero', t: 'text' },
+    { k: 'onde', l: 'Onde assistir', t: 'text' },
+    { k: 'status', l: 'Situação', t: 'select', o: [['quero', 'Quero assistir'], ['visto', 'Já assisti']] },
+    { k: 'data', l: 'Assisti em', t: 'date' } ] },
+  livros: { nome: 'livro', campos: [
+    { k: 'titulo', l: 'Título', t: 'text', req: 1, inteiro: 1 },
+    { k: 'autor', l: 'Autor(a)', t: 'text', inteiro: 1 },
+    { k: 'paginas', l: 'Total de páginas', t: 'number', req: 1 },
+    { k: 'atual', l: 'Página atual', t: 'number' },
+    { k: 'status', l: 'Situação', t: 'select', o: [['lendo', 'Lendo agora'], ['fila', 'Na fila'], ['lido', 'Lido']] },
+    { k: 'fim', l: 'Quero terminar até', t: 'date' } ] },
+  habitos: { nome: 'hábito', campos: [
+    { k: 'nome', l: 'Hábito', t: 'text', req: 1, inteiro: 1 },
+    { k: 'cor', l: 'Cor da tinta', t: 'select', inteiro: 1, o: [['#9E3046', 'Vinho'], ['#2F7FA8', 'Azul-água'], ['#4E6E42', 'Verde-musgo'], ['#C77D22', 'Ocre']] } ] },
+};
+
+let aoSalvar = null;
+function abrirDialogo(titulo, campos, valores, cb) {
+  $('#dlgTitulo').textContent = titulo;
+  $('#dlgCampos').innerHTML = campos.map(c => {
+    const v = valores[c.k] ?? '';
+    const at = `id="f_${c.k}" name="${c.k}" ${c.req ? 'required' : ''}`;
+    let inp;
+    if (c.t === 'select') inp = `<select ${at}>${c.o.map(([val, lab]) => `<option value="${esc(val)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(lab)}</option>`).join('')}</select>`;
+    else if (c.t === 'textarea') inp = `<textarea ${at}>${esc(v)}</textarea>`;
+    else if (c.t === 'nota') inp = `<input type="hidden" ${at} value="${Number(v) || 0}"><div class="estrelas-input" data-k="${c.k}">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-v="${i}" aria-label="${i} estrela${i > 1 ? 's' : ''}"><svg viewBox="0 0 24 24"><path d="${ESTRELA}" fill="${i <= (Number(v) || 0) ? '#9E3046' : '#E6DAB4'}"/></svg></button>`).join('')}</div>`;
+    else inp = `<input type="${c.t}" ${at} value="${esc(v)}" ${c.t === 'number' ? 'min="0" step="any" inputmode="decimal"' : ''}>`;
+    return `<div class="campo ${c.inteiro ? 'inteiro' : ''}"><label for="f_${c.k}">${esc(c.l)}</label>${inp}</div>`;
+  }).join('');
+  aoSalvar = () => {
+    const out = {};
+    for (const c of campos) {
+      const el = $('#f_' + c.k);
+      out[c.k] = c.t === 'number' || c.t === 'nota' ? (el.value === '' ? 0 : Number(el.value)) : el.value.trim();
+    }
+    cb(out);
+  };
+  $('#dlg').showModal();
+  setTimeout(() => $('#dlgCampos').querySelector('input,select,textarea')?.focus(), 30);
+}
+$('#dlgForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  for (const el of f.querySelectorAll('[required]')) {
+    if (!el.value.trim()) { el.focus(); el.style.borderColor = 'var(--vinho)'; aviso('Preencha os campos obrigatórios'); return; }
+  }
+  aoSalvar && aoSalvar();
+  $('#dlg').close(); salvar(); render();
+});
+$('#dlgCancelar').addEventListener('click', () => $('#dlg').close());
+$('#dlgCampos').addEventListener('click', e => {
+  const b = e.target.closest('.estrelas-input button'); if (!b) return;
+  const caixa = b.parentElement, inp = $('#f_' + caixa.dataset.k);
+  const v = Number(b.dataset.v) === Number(inp.value) ? 0 : Number(b.dataset.v);
+  inp.value = v;
+  caixa.querySelectorAll('button').forEach(x => x.querySelector('path').setAttribute('fill', Number(x.dataset.v) <= v ? '#9E3046' : '#E6DAB4'));
+});
+
+function abrirForm(col, id, preset = {}) {
+  const F = FORMS[col];
+  const item = id ? S[col].find(x => x.id === id) : null;
+  const base = item || Object.assign(Object.fromEntries(F.campos.map(c => [c.k, c.t === 'select' ? c.o[0][0] : ''])), preset);
+  abrirDialogo((item ? 'Editar ' : 'Nov' + (['tarefa', 'prazo', 'compromisso', 'cliente', 'exercício', 'livro', 'hábito', 'filme'].indexOf(F.nome) === 0 ? 'a ' : 'o ')) + F.nome, F.campos, base, vals => {
+    if (item) Object.assign(item, vals);
+    else S[col].push(Object.assign({ id: uid(), feito: false }, preset, vals));
+    aviso(item ? 'Alterações salvas' : 'Adicionado ✓');
+  });
+}
+
+/* ================= Componentes ================= */
+const acoes = (col, id) => `<div class="item-acoes"><button class="icone" data-act="editar" data-col="${col}" data-id="${id}" aria-label="Editar">${IC.lapis}</button><button class="icone" data-act="excluir" data-col="${col}" data-id="${id}" aria-label="Excluir">${IC.lixo}</button></div>`;
+const caixa = (col, id, marcado, rotulo) => `<label class="check"><input type="checkbox" data-act="marcar" data-col="${col}" data-id="${id}" ${marcado ? 'checked' : ''} aria-label="${esc(rotulo)}">${IC.ok}</label>`;
+const btnNovo = (col, txt, preset) => `<button class="btn peq" data-act="novo" data-col="${col}" ${preset ? `data-preset='${esc(JSON.stringify(preset))}'` : ''}>${IC.mais}${txt}</button>`;
+
+function itemTarefa(x, comArea) {
+  const atras = !x.feito && x.data && diasAte(x.data) < 0;
+  const info = [comArea ? (x.area === 'trabalho' ? 'Escritório' : 'Pessoal') : '', x.data ? (atras ? 'atrasada · ' : '') + fmtCurta(x.data) : 'sem data', x.notas].filter(Boolean).map(esc).join(' · ');
+  return `<div class="item ${x.feito ? 'feito' : ''}">${caixa('tarefas', x.id, x.feito, 'Concluir ' + x.titulo)}
+    <div class="item-corpo"><strong>${esc(x.titulo)}</strong><small>${info}</small></div>
+    ${x.prioridade === 'alta' && !x.feito ? '<span class="tag alta">alta</span>' : ''}${acoes('tarefas', x.id)}</div>`;
+}
+function itemPrazo(p) {
+  return `<div class="item ${p.feito ? 'feito' : ''}">${caixa('prazos', p.id, p.feito, 'Cumprido: ' + p.descricao)}
+    <div class="item-corpo"><strong>${esc(p.descricao)}${p.cliente ? ' · ' + esc(p.cliente) : ''}</strong><small style="margin:3px 0">${p.feito ? '<span class="chip ok">cumprido</span>' : prazoChip(p.data)} ${p.data ? fmtCurta(p.data) : ''}</small><small>${[p.processo, p.tribunal].filter(Boolean).map(esc).join(' · ') || '&nbsp;'}</small></div>
+    ${acoes('prazos', p.id)}</div>`;
+}
+function itemAud(a) {
+  const d = diasAte(a.data);
+  const quando = d === 0 ? 'Hoje' : d === 1 ? 'Amanhã' : fmtSemana(a.data);
+  return `<div class="item"><div style="text-align:center;min-width:54px"><div style="font-family:Fraunces,serif;font-weight:900;font-size:19px;color:var(--agua)">${esc(a.hora || '--:--')}</div><div class="tag">${esc(quando)}</div></div>
+    <div class="item-corpo"><strong>${esc(a.tipo)}${a.cliente ? ' · ' + esc(a.cliente) : ''}</strong><small>${[a.local, a.processo].filter(Boolean).map(esc).join(' · ') || '&nbsp;'}</small></div>${acoes('audiencias', a.id)}</div>`;
+}
+const lista = (itens, vazioTxt) => itens.length ? `<div class="lista">${itens.join('')}</div>` : `<div class="vazio">${vazioTxt}</div>`;
+
+/* ================= Telas ================= */
+const MAXIMAS = [
+  ['Dormientibus non succurrit ius.', 'O direito não socorre aos que dormem: olho nos prazos.'],
+  ['Festina lente.', 'Apressa-te devagar.'],
+  ['Nulla dies sine linea.', 'Nenhum dia sem uma linha (ou uma pincelada).'],
+  ['Da mihi factum, dabo tibi ius.', 'Dá-me os fatos, e te darei o direito.'],
+  ['Pacta sunt servanda.', 'Os acordos devem ser cumpridos, inclusive os que você faz consigo mesma.'],
+  ['Mens sana in corpore sano.', 'Mente sã em corpo são: hoje tem treino?'],
+  ['Dura lex, sed lex.', 'A lei é dura, mas é a lei. O café também ajuda.'],
+];
+
+let sub = { escritorio: 'prazos', pessoal: 'academia' };
+let cal = { mes: hoje().slice(0, 7), sel: hoje() };
+
+const TELAS = {
+  hoje() {
+    const t = hoje(), h = new Date().getHours();
+    const saud = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+    const dataLonga = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const [lat, trad] = MAXIMAS[parse(t).getDate() % MAXIMAS.length];
+
+    const prazos = S.prazos.filter(p => !p.feito && diasAte(p.data) <= 10).sort(porData);
+    const auds = S.audiencias.filter(a => a.data >= t && diasAte(a.data) <= 2).sort(porData);
+    const tarefas = S.tarefas.filter(x => x.data && (x.feito ? x.data === t : x.data <= t)).sort((a, b) => a.feito - b.feito || ({ alta: 0, media: 1, baixa: 2 }[a.prioridade] - { alta: 0, media: 1, baixa: 2 }[b.prioridade]));
+    const ini = inicioSemana(t);
+    const treinosSem = new Set(S.treinos.filter(x => x.data >= ini).map(x => x.data)).size;
+    const livro = S.livros.find(l => l.status === 'lendo');
+    const feitosHoje = S.habitoLog[t] || [];
+
+    return `
+    <header class="topo">
+      <div><div class="data">${esc(dataLonga)}</div><h1>${saud}, Carla.</h1>
+        <p>${prazos.filter(p => diasAte(p.data) <= 3).length ? `Você tem <strong>${prazos.filter(p => diasAte(p.data) <= 3).length} prazo(s)</strong> vencendo nos próximos 3 dias.` : 'Nenhum prazo apertado nos próximos 3 dias. Respira.'}
+        ${tarefas.filter(x => !x.feito).length ? ` E ${tarefas.filter(x => !x.feito).length} tarefa(s) para hoje.` : ''}</p></div>
+      ${LIRIO}
+    </header>
+    <div class="maxima"><div><div class="lat">${lat}</div><div class="trad">${trad}</div></div></div>
+    <div class="grade">
+      <section class="cartao"><div class="cab"><h2>Prazos à vista</h2>${btnNovo('prazos', 'Prazo')}</div>
+        ${lista(prazos.map(itemPrazo), 'Nenhum prazo nos próximos 10 dias.')}</section>
+      <section class="cartao"><div class="cab"><h2>Audiências e reuniões</h2>${btnNovo('audiencias', 'Novo')}</div>
+        ${lista(auds.map(itemAud), 'Agenda livre hoje e amanhã.')}</section>
+      <section class="cartao"><div class="cab"><h2>Tarefas de hoje</h2>${btnNovo('tarefas', 'Tarefa', { data: t })}</div>
+        ${lista(tarefas.map(x => itemTarefa(x, true)), 'Tudo em dia por aqui.')}</section>
+      <section class="cartao"><div class="cab"><h2>Academia</h2><button class="btn ghost peq" data-act="ir" data-view="pessoal" data-sub="academia">Abrir treino</button></div>
+        ${semanaTreinos()}
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span><strong style="font-family:Fraunces,serif;font-weight:900;font-size:26px;color:var(--vinho-esc)">${treinosSem}</strong> de ${S.metaSemanal} treinos na semana</span><span class="tag">próximo: treino ${esc(S.treinoAtual)}</span></div>
+        <div class="barra" style="margin-top:8px"><span style="width:${Math.min(100, treinosSem / S.metaSemanal * 100)}%"></span></div></section>
+      <section class="cartao"><div class="cab"><h2>Leitura do momento</h2><button class="btn ghost peq" data-act="ir" data-view="pessoal" data-sub="leituras">Ver leituras</button></div>
+        ${livro ? cartaoLivro(livro, 0) : '<div class="vazio">Escolha o próximo livro na aba Leituras.</div>'}</section>
+      <section class="cartao"><div class="cab"><h2>Hábitos de hoje</h2></div>
+        ${S.habitos.length ? `<div class="lista">${S.habitos.map(hb => `<div class="item"><button class="gota-btn" data-act="habito" data-id="${hb.id}" data-dia="${t}" aria-pressed="${feitosHoje.includes(hb.id)}" aria-label="${esc(hb.nome)}">${gota(hb.cor, feitosHoje.includes(hb.id))}</button><div class="item-corpo"><strong>${esc(hb.nome)}</strong></div></div>`).join('')}</div>` : '<div class="vazio">Cadastre hábitos em Vida pessoal.</div>'}</section>
+    </div>`;
+  },
+
+  escritorio() {
+    const t = hoje(), ini = inicioSemana(t), fim = somaDias(ini, 6);
+    const abertos = S.prazos.filter(p => !p.feito);
+    const abas = [['prazos', 'Prazos'], ['audiencias', 'Audiências e reuniões'], ['tarefas', 'Tarefas'], ['clientes', 'Clientes']];
+    let corpo = '';
+    if (sub.escritorio === 'prazos') {
+      const ab = abertos.sort(porData), feitos = S.prazos.filter(p => p.feito).sort(porData).reverse();
+      corpo = `<div class="grade"><section class="cartao largo"><div class="cab"><h2>Prazos em aberto</h2>${btnNovo('prazos', 'Novo prazo')}</div>${lista(ab.map(itemPrazo), 'Nenhum prazo em aberto.')}</section>
+        ${feitos.length ? `<section class="cartao largo"><div class="cab"><h2>Cumpridos</h2><small>${feitos.length}</small></div>${lista(feitos.slice(0, 15).map(itemPrazo), '')}</section>` : ''}</div>`;
+    } else if (sub.escritorio === 'audiencias') {
+      const prox = S.audiencias.filter(a => a.data >= t).sort(porData), pass = S.audiencias.filter(a => a.data < t).sort(porData).reverse();
+      corpo = `<div class="grade"><section class="cartao largo"><div class="cab"><h2>Próximos compromissos</h2>${btnNovo('audiencias', 'Novo compromisso')}</div>${lista(prox.map(itemAud), 'Nada marcado.')}</section>
+        ${pass.length ? `<section class="cartao largo"><div class="cab"><h2>Já aconteceram</h2></div>${lista(pass.slice(0, 10).map(itemAud), '')}</section>` : ''}</div>`;
+    } else if (sub.escritorio === 'tarefas') {
+      corpo = blocoTarefas('trabalho');
+    } else {
+      const linhas = S.clientes.map(c => {
+        return `<tr><td><strong>${esc(c.nome)}</strong><br><small style="color:var(--tinta-2)">${esc(c.contato || '')}</small></td><td>${esc(c.area || '')}</td><td style="font-size:13px">${esc(c.processo || '')}</td>
+          <td style="font-size:13.5px;color:var(--tinta-2)">${esc(c.obs || '')}</td><td>${acoes('clientes', c.id)}</td></tr>`;
+      }).join('');
+      corpo = `<section class="cartao"><div class="cab"><h2>Clientes</h2>${btnNovo('clientes', 'Novo cliente')}</div>
+        ${S.clientes.length ? `<div class="rolagem"><table class="tabela"><thead><tr><th>Cliente</th><th>Área</th><th>Processo</th><th>Observações</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>` : '<div class="vazio">Nenhum cliente cadastrado.</div>'}</section>`;
+    }
+    return `
+    <header class="topo"><div><div class="data">escritório</div><h1>Processos, prazos e clientes</h1><p>Marque o prazo como cumprido quando protocolar. Os que vencem em até 3 dias ficam em vinho.</p></div>${BALANCA}</header>
+    <div class="numeros">
+      <div class="numero">${mancha('#9E3046', .35)}<div class="v">${abertos.filter(p => p.data >= ini && p.data <= fim).length}</div><div class="r">prazos nesta semana</div></div>
+      <div class="numero">${mancha('#2F7FA8', .3, 6)}<div class="v">${S.audiencias.filter(a => a.data >= ini && a.data <= fim).length}</div><div class="r">audiências e reuniões na semana</div></div>
+      <div class="numero">${mancha('#C77D22', .35, -6)}<div class="v">${S.tarefas.filter(x => x.area === 'trabalho' && !x.feito).length}</div><div class="r">tarefas em aberto</div></div>
+      <div class="numero">${mancha('#4E6E42', .3, 3)}<div class="v">${S.clientes.length}</div><div class="r">clientes cadastrados</div></div>
+    </div>
+    <div class="subabas" role="tablist">${abas.map(([k, l]) => `<button class="sub-btn" role="tab" aria-selected="${sub.escritorio === k}" data-act="sub" data-tela="escritorio" data-sub="${k}">${l}</button>`).join('')}</div>
+    ${corpo}`;
+  },
+
+  pessoal() {
+    const abas = [['academia', 'Academia'], ['leituras', 'Leituras'], ['filmes', 'Filmes'], ['habitos', 'Hábitos'], ['tarefas', 'Tarefas pessoais']];
+    const corpo = { academia: telaAcademia, leituras: telaLeituras, filmes: telaFilmes, habitos: telaHabitos, tarefas: () => blocoTarefas('pessoal') }[sub.pessoal]();
+    return `
+    <header class="topo"><div><div class="data">vida pessoal</div><h1>Um tempo só seu</h1><p>Treinos, leituras, filmes e pequenos hábitos. Cada gotinha de tinta é um dia cumprido.</p></div>${CAIAQUE}</header>
+    <div class="subabas" role="tablist">${abas.map(([k, l]) => `<button class="sub-btn" role="tab" aria-selected="${sub.pessoal === k}" data-act="sub" data-tela="pessoal" data-sub="${k}">${l}</button>`).join('')}</div>
+    ${corpo}`;
+  },
+
+  agenda() {
+    const [y, m] = cal.mes.split('-').map(Number);
+    const primeiro = new Date(y, m - 1, 1);
+    const inicio = somaDias(iso(primeiro), -((primeiro.getDay() + 6) % 7));
+    const t = hoje();
+    const eventos = data => [
+      ...S.prazos.filter(p => p.data === data && !p.feito).map(p => ({ c: 'prazo', txt: p.descricao + (p.cliente ? ' · ' + p.cliente : ''), sub: [p.processo, p.tribunal].filter(Boolean).join(' · ') })),
+      ...S.audiencias.filter(a => a.data === data).sort(porData).map(a => ({ c: 'aud', txt: (a.hora ? a.hora + ' ' : '') + a.tipo + (a.cliente ? ' · ' + a.cliente : ''), sub: a.local || '' })),
+      ...S.tarefas.filter(x => x.data === data && !x.feito).map(x => ({ c: 'tar', txt: x.titulo, sub: x.area === 'trabalho' ? 'Escritório' : 'Pessoal' })),
+      ...S.livros.filter(l => l.fim === data && l.status === 'lendo').map(l => ({ c: 'liv', txt: 'Terminar “' + l.titulo + '”', sub: l.autor || '' })),
+    ];
+    let cel = DIAS.map(d => `<div class="ds">${d}</div>`).join('');
+    for (let i = 0; i < 42; i++) {
+      const d = somaDias(inicio, i);
+      if (i === 35 && d.slice(0, 7) !== cal.mes) break;
+      const ev = eventos(d);
+      cel += `<button class="dia ${d.slice(0, 7) !== cal.mes ? 'fora' : ''} ${d === t ? 'hoje' : ''} ${d === cal.sel ? 'sel' : ''}" data-act="dia" data-dia="${d}" aria-label="${fmtSemana(d)}, ${ev.length} item(ns)">
+        <span class="d">${parse(d).getDate()}</span>${ev.slice(0, 3).map(e => `<span class="ev ${e.c}">${esc(e.txt)}</span>`).join('')}${ev.length > 3 ? `<span class="tag">+${ev.length - 3}</span>` : ''}</button>`;
+    }
+    const evSel = eventos(cal.sel);
+    const nomeMes = primeiro.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+    const corEv = { prazo: 'urg', aud: 'agua', tar: 'aten', liv: 'ok' }, nomeEv = { prazo: 'prazo', aud: 'compromisso', tar: 'tarefa', liv: 'leitura' };
+    return `
+    <header class="topo"><div><div class="data">agenda</div><h1>O mês num relance</h1><p>Prazos, audiências, tarefas e metas de leitura juntos. Toque num dia para ver os detalhes.</p></div></header>
+    <div class="grade" style="grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr)">
+      <section class="cartao">
+        <div class="cal-topo"><button class="icone" data-act="mes" data-n="-1" aria-label="Mês anterior">${IC.esq}</button><h2>${cap(nomeMes)}</h2><button class="icone" data-act="mes" data-n="1" aria-label="Próximo mês">${IC.dir}</button></div>
+        <div class="cal">${cel}</div>
+        <div class="legenda"><span style="color:var(--vinho)">Prazos</span><span style="color:#7CC3DD">Audiências e reuniões</span><span style="color:#E8B062">Tarefas</span><span style="color:#9DB88E">Leituras</span></div>
+      </section>
+      <section class="cartao"><div class="cab"><h2>${cap(fmtSemana(cal.sel))}</h2></div>
+        ${lista(evSel.map(e => `<div class="item"><div class="item-corpo"><strong>${esc(e.txt)}</strong><small>${esc(e.sub) || '&nbsp;'}</small></div><span class="chip ${corEv[e.c]}">${nomeEv[e.c]}</span></div>`), 'Dia livre.')}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${btnNovo('prazos', 'Prazo', { data: cal.sel })}${btnNovo('audiencias', 'Compromisso', { data: cal.sel })}${btnNovo('tarefas', 'Tarefa', { data: cal.sel })}</div>
+      </section>
+    </div>`;
+  },
+};
+
+function blocoTarefas(area) {
+  const t = hoje();
+  const doArea = S.tarefas.filter(x => x.area === area);
+  const ordem = { alta: 0, media: 1, baixa: 2 };
+  const abertas = doArea.filter(x => !x.feito).sort((a, b) => porData(a, b) || ordem[a.prioridade] - ordem[b.prioridade]);
+  const grupos = [
+    ['Atrasadas', abertas.filter(x => x.data && x.data < t)],
+    ['Hoje', abertas.filter(x => x.data === t)],
+    ['Próximos dias', abertas.filter(x => x.data && x.data > t)],
+    ['Sem data', abertas.filter(x => !x.data)],
+  ].filter(g => g[1].length);
+  const feitas = doArea.filter(x => x.feito).slice(-10).reverse();
+  return `<div class="grade"><section class="cartao largo"><div class="cab"><h2>${area === 'trabalho' ? 'Tarefas do escritório' : 'Tarefas pessoais'}</h2>${btnNovo('tarefas', 'Nova tarefa', { area, data: t })}</div>
+    ${grupos.length ? grupos.map(([n, it]) => `<div class="tag" style="margin:12px 0 2px">${n}</div>${lista(it.map(x => itemTarefa(x)), '')}`).join('') : '<div class="vazio">Nenhuma tarefa em aberto.</div>'}</section>
+    ${feitas.length ? `<section class="cartao largo"><div class="cab"><h2>Concluídas</h2><button class="btn ghost peq" data-act="limpar-feitas" data-area="${area}">Limpar concluídas</button></div>${lista(feitas.map(x => itemTarefa(x)), '')}</section>` : ''}</div>`;
+}
+
+function semanaTreinos() {
+  const ini = inicioSemana(hoje()), datas = new Set(S.treinos.map(x => x.data));
+  return `<div class="semana-dots">${DIAS.map((d, i) => { const dia = somaDias(ini, i); return `<div><span class="gota">${gota('#9E3046', datas.has(dia))}</span>${d}</div>`; }).join('')}</div>`;
+}
+
+function contSerie(id) { if (S.serieDia.data !== hoje()) S.serieDia = { data: hoje(), c: {} }; return S.serieDia.c[id] || 0; }
+
+function telaAcademia() {
+  const treinos = [...new Set(S.ficha.map(f => f.treino))].sort();
+  if (!treinos.includes(S.treinoAtual) && treinos.length) S.treinoAtual = treinos[0];
+  const exs = S.ficha.filter(f => f.treino === S.treinoAtual);
+  const feitas = exs.reduce((s, e) => s + Math.min(contSerie(e.id), e.series), 0), total = exs.reduce((s, e) => s + Number(e.series || 0), 0);
+  const ini = inicioSemana(hoje());
+  const nSem = new Set(S.treinos.filter(x => x.data >= ini).map(x => x.data)).size;
+  const hist = [...S.treinos].sort(porData).reverse().slice(0, 8);
+  return `<div class="grade" style="grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr)">
+    <section class="cartao">
+      <div class="cab"><h2>Treino de hoje</h2>${btnNovo('ficha', 'Exercício', { treino: S.treinoAtual })}</div>
+      <div class="treino-escolha" style="margin-bottom:10px">${(treinos.length ? treinos : ['A']).map(k => `<button data-act="treino" data-k="${k}" aria-pressed="${k === S.treinoAtual}">Treino ${k}</button>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--tinta-2);margin:4px 0 6px"><span>${feitas} de ${total} séries</span><span>${total ? Math.round(feitas / total * 100) : 0}%</span></div>
+      <div class="barra"><span style="width:${total ? feitas / total * 100 : 0}%"></span></div>
+      <div style="margin-top:6px">${exs.length ? exs.map(e => { const n = contSerie(e.id); return `
+        <div class="exercicio"><div><div class="nome">${esc(e.nome)}</div><div class="det">${e.series} × ${esc(e.reps || '-')}${e.carga ? ' · ' + esc(e.carga) : ''}</div></div>
+          <div class="contador"><button class="redondo" data-act="serie" data-id="${e.id}" data-n="-1" aria-label="Tirar uma série">−</button>
+            <span class="n">${n}<small>/${e.series}</small></span>
+            <button class="redondo ${n >= e.series ? '' : 'cheio'}" data-act="serie" data-id="${e.id}" data-n="1" aria-label="Contar uma série">+</button>
+            <span class="item-acoes" style="opacity:1">${acoes('ficha', e.id).replace(/<\/?div[^>]*>/g, '')}</span></div>
+          <div class="pingos">${Array.from({ length: e.series }, (_, i) => `<span class="pingo">${gota(i % 2 ? '#C9475E' : '#9E3046', i < n)}</span>`).join('')}</div>
+        </div>`; }).join('') : '<div class="vazio">Monte a ficha deste treino com o botão “Exercício”.</div>'}</div>
+      ${exs.length ? `<div style="margin-top:14px;display:flex;justify-content:flex-end"><button class="btn" data-act="concluir-treino">${IC.ok}Concluir treino ${esc(S.treinoAtual)}</button></div>` : ''}
+    </section>
+    <section class="cartao">
+      <div class="cab"><h2>Semana</h2><label style="font-size:13px;color:var(--tinta-2)">meta <select data-act="meta" style="border:1px solid var(--linha);border-radius:8px;padding:2px 4px;background:#fff">${[2, 3, 4, 5, 6, 7].map(n => `<option ${n == S.metaSemanal ? 'selected' : ''}>${n}</option>`).join('')}</select> treinos</label></div>
+      ${semanaTreinos()}
+      <p style="margin:0 0 6px"><strong style="font-family:Fraunces,serif;font-weight:900;font-size:28px;color:var(--vinho-esc)">${nSem}</strong> / ${S.metaSemanal} ${nSem >= S.metaSemanal ? '<span class="chip ok">meta batida!</span>' : ''}</p>
+      <div class="barra"><span style="width:${Math.min(100, nSem / S.metaSemanal * 100)}%"></span></div>
+      <h2 style="font-size:17px;margin:20px 0 6px">Últimos treinos</h2>
+      ${lista(hist.map(x => `<div class="item"><div class="item-corpo"><strong>Treino ${esc(x.treino)}</strong><small>${fmtSemana(x.data)} · ${x.series} séries</small></div><div class="item-acoes"><button class="icone" data-act="excluir" data-col="treinos" data-id="${x.id}" aria-label="Excluir registro">${IC.lixo}</button></div></div>`), 'Nenhum treino registrado ainda.')}
+    </section></div>`;
+}
+
+function cartaoLivro(l, i) {
+  const pct = l.paginas ? Math.min(100, l.atual / l.paginas * 100) : 0;
+  const falta = Math.max(0, l.paginas - l.atual);
+  let ritmo = '';
+  if (l.status === 'lendo' && l.fim && falta) {
+    const d = diasAte(l.fim);
+    ritmo = d > 0 ? `${Math.ceil(falta / d)} págs/dia para terminar até ${fmtCurta(l.fim)}` : d === 0 ? 'meta termina hoje!' : `meta venceu em ${fmtCurta(l.fim)}`;
+  }
+  return `<div class="livro"><div class="capa">${capaLivro(i)}</div><div>
+    <div class="t">${esc(l.titulo)}</div><div class="a">${esc(l.autor || '')}</div>
+    ${l.status !== 'fila' ? `<div class="barra agua" style="margin-top:8px"><span style="width:${pct}%"></span></div>
+    <div class="meta"><span>pág. ${l.atual} de ${l.paginas} (${Math.round(pct)}%)</span><span>${ritmo}</span></div>` : `<div class="meta"><span>${l.paginas} páginas</span></div>`}
+    <div class="acoes">${l.status === 'lendo' ? `<button class="btn peq" data-act="ler" data-id="${l.id}">Registrar leitura</button>` : l.status === 'fila' ? `<button class="btn ghost peq" data-act="comecar" data-id="${l.id}">Começar a ler</button>` : '<span class="chip ok">lido</span>'}
+      ${l.status !== 'fila' ? `<button class="btn ghost peq" data-act="opinar" data-col="livros" data-id="${l.id}">${l.nota || l.opiniao ? 'Editar opinião' : l.status === 'lido' ? 'Dar opinião' : 'Anotar impressões'}</button>` : ''}
+      ${acoes('livros', l.id).replace('class="item-acoes"', 'class="item-acoes" style="opacity:1"')}</div>
+    ${l.status === 'lendo' && l.opiniao ? `<div style="margin-top:8px;font-size:13.5px;color:var(--tinta-2);font-style:italic;white-space:pre-line">“${esc(l.opiniao)}”</div>` : ''}
+  </div></div>`;
+}
+
+function telaLeituras() {
+  const ini = inicioSemana(hoje());
+  const pagSem = S.leituraLog.filter(x => x.data >= ini).reduce((s, x) => s + x.paginas, 0);
+  const pagHoje = S.leituraLog.filter(x => x.data === hoje()).reduce((s, x) => s + x.paginas, 0);
+  const grupo = st => S.livros.map((l, i) => [l, i]).filter(([l]) => l.status === st);
+  const lidosAno = S.livros.filter(l => l.status === 'lido').length;
+  return `
+  <div class="numeros">
+    <div class="numero">${mancha('#2F7FA8', .3)}<div class="v">${pagHoje}</div><div class="r">páginas hoje</div></div>
+    <div class="numero">${mancha('#4E6E42', .3, 5)}<div class="v">${pagSem}</div><div class="r">páginas nesta semana</div></div>
+    <div class="numero">${mancha('#9E3046', .3, -5)}<div class="v">${lidosAno}</div><div class="r">livros lidos</div></div>
+  </div>
+  <div class="grade" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <section class="cartao"><div class="cab"><h2>Lendo agora</h2>${btnNovo('livros', 'Livro', { status: 'lendo', atual: 0, meta: 20 })}</div>
+      ${lista(grupo('lendo').map(([l, i]) => cartaoLivro(l, i)), 'Nenhum livro aberto no momento.')}</section>
+    <section class="cartao"><div class="cab"><h2>Na fila</h2>${btnNovo('livros', 'Livro', { status: 'fila', atual: 0, meta: 20 })}</div>
+      <div style="float:right;width:120px;margin:-6px -4px 0 8px">${LIVROS}</div>
+      ${lista(grupo('fila').map(([l, i]) => cartaoLivro(l, i)), 'A fila está vazia.')}</section>
+    <section class="cartao largo"><div class="cab"><h2>Estante de lidos e opiniões</h2>${filtroNota('livros')}</div>
+      ${(() => { const lidos = filtrar(S.livros.filter(l => l.status === 'lido'), 'livros').sort((a, b) => (b.terminado || '').localeCompare(a.terminado || ''));
+        return lidos.length ? `<div class="opinioes">${lidos.map(l => cartaoOpiniao(l, 'livros')).join('')}</div>` : `<div class="vazio">${S.livros.some(l => l.status === 'lido') ? 'Nenhum livro com essa nota.' : 'Quando terminar um livro, ele aparece aqui para você dar a sua opinião.'}</div>`; })()}</section>
+  </div>`;
+}
+
+let filtroOp = { livros: 0, filmes: 0 };
+const filtrar = (arr, col) => filtroOp[col] ? arr.filter(x => (x.nota || 0) === filtroOp[col]) : arr;
+const filtroNota = col => `<div class="filtro-chips" aria-label="Filtrar por nota">${[[0, 'Todos'], [5, '★5'], [4, '★4'], [3, '★3'], [2, '★2'], [1, '★1']].map(([n, t]) => `<button data-act="filtro-nota" data-col="${col}" data-n="${n}" aria-pressed="${filtroOp[col] === n}">${t}</button>`).join('')}</div>`;
+
+function cartaoOpiniao(x, col) {
+  const ehLivro = col === 'livros';
+  const cores = ['#9E3046', '#4E6E42', '#2F7FA8', '#C77D22'];
+  const cor = cores[(x.titulo || '').length % cores.length];
+  const sub = ehLivro ? (x.autor || '') : [x.diretor, x.ano || ''].filter(Boolean).join(', ');
+  const quando = ehLivro ? (x.terminado ? 'terminado em ' + fmtCurta(x.terminado) : '') : (x.data ? 'assistido em ' + fmtCurta(x.data) : '');
+  return `<article class="opiniao" style="--cor:${cor}">${mancha(cor, .35)}
+    <div class="op-cab"><div><div class="op-t">${esc(x.titulo)}</div><div class="op-a">${esc(sub)}</div></div></div>
+    ${x.nota ? estrelas(x.nota, 18) : '<span class="tag">sem nota</span>'}
+    ${x.opiniao ? `<p>${esc(x.opiniao)}</p>` : `<p style="color:var(--tinta-2);font-style:italic">Ainda sem opinião.</p>`}
+    ${x.citacao ? `<blockquote>“${esc(x.citacao)}”</blockquote>` : ''}
+    <div class="op-pe"><span>${[quando, !ehLivro && x.genero ? x.genero : ''].filter(Boolean).map(esc).join(' · ')}</span>
+      <span style="display:flex;align-items:center;gap:4px"><button class="btn ghost peq" data-act="opinar" data-col="${col}" data-id="${x.id}">${x.nota || x.opiniao ? 'Editar opinião' : 'Dar opinião'}</button>${acoes(col, x.id)}</span></div>
+  </article>`;
+}
+
+function telaFilmes() {
+  const ano = hoje().slice(0, 4);
+  const vistos = S.filmes.filter(f => f.status === 'visto');
+  const notas = vistos.filter(f => f.nota).map(f => f.nota);
+  const media = notas.length ? (notas.reduce((a, b) => a + b, 0) / notas.length).toFixed(1).replace('.', ',') : '–';
+  const quero = S.filmes.filter(f => f.status === 'quero');
+  const lista2 = filtrar(vistos, 'filmes').sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+  return `
+  <div class="numeros">
+    <div class="numero">${mancha('#9E3046', .3)}<div class="v">${vistos.filter(f => (f.data || '').startsWith(ano)).length}</div><div class="r">filmes vistos em ${ano}</div></div>
+    <div class="numero">${mancha('#C77D22', .3, 5)}<div class="v">${media}</div><div class="r">nota média</div></div>
+    <div class="numero">${mancha('#2F7FA8', .3, -5)}<div class="v">${quero.length}</div><div class="r">na lista para ver</div></div>
+  </div>
+  <div class="grade">
+    <section class="cartao largo"><div class="cab"><h2>Quero assistir</h2>${btnNovo('filmes', 'Filme', { status: 'quero' })}</div>
+      <div style="float:right;width:130px;margin:-6px -4px 0 8px">${CINEMA}</div>
+      ${lista(quero.map(f => `<div class="item"><div class="item-corpo"><strong>${esc(f.titulo)}</strong><small>${[f.diretor, f.ano || '', f.genero, f.onde ? 'onde: ' + f.onde : ''].filter(Boolean).map(esc).join(' · ') || '&nbsp;'}</small></div>
+        <button class="btn peq" data-act="assisti" data-id="${f.id}">${IC.ok}Assisti</button>${acoes('filmes', f.id)}</div>`), 'A lista está vazia. Anote aqui o próximo filme que quer ver.')}</section>
+    <section class="cartao largo"><div class="cab"><h2>Assistidos e opiniões</h2><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${filtroNota('filmes')}${btnNovo('filmes', 'Filme visto', { status: 'visto', data: hoje() })}</span></div>
+      ${lista2.length ? `<div class="opinioes">${lista2.map(f => cartaoOpiniao(f, 'filmes')).join('')}</div>` : `<div class="vazio">${vistos.length ? 'Nenhum filme com essa nota.' : 'Quando marcar um filme como assistido, ele aparece aqui com a sua opinião.'}</div>`}</section>
+  </div>`;
+}
+
+function abrirOpiniao(col, id, extra = {}) {
+  const x = S[col].find(i => i.id === id), ehLivro = col === 'livros';
+  const campos = [
+    { k: 'nota', l: 'Nota', t: 'nota', inteiro: 1 },
+    { k: 'opiniao', l: ehLivro && x.status === 'lendo' ? 'Impressões até agora' : 'O que eu achei', t: 'textarea', inteiro: 1 },
+    { k: 'citacao', l: ehLivro ? 'Trecho favorito' : 'Cena ou fala favorita', t: 'textarea', inteiro: 1 },
+  ];
+  if (!ehLivro) campos.push({ k: 'data', l: 'Assisti em', t: 'date' });
+  if (ehLivro && x.status === 'lido') campos.push({ k: 'terminado', l: 'Terminei em', t: 'date' });
+  const valores = Object.assign({}, x, extra);
+  abrirDialogo((ehLivro ? 'Minha opinião sobre ' : 'O que achei de ') + '“' + x.titulo + '”', campos, valores, v => { Object.assign(x, extra, v); aviso('Opinião guardada'); });
+}
+
+function telaHabitos() {
+  const t = hoje(), ini = inicioSemana(t);
+  const dias = DIAS.map((d, i) => [d, somaDias(ini, i)]);
+  return `<section class="cartao"><div class="cab"><h2>Semana de ${fmtCurta(ini)} a ${fmtCurta(somaDias(ini, 6))}</h2>${btnNovo('habitos', 'Hábito')}</div>
+    ${S.habitos.length ? `<div class="rolagem"><table class="habitos"><thead><tr><th></th>${dias.map(([d, dia]) => `<th class="${dia === t ? 'hoje' : ''}">${d}<br>${parse(dia).getDate()}</th>`).join('')}<th></th></tr></thead><tbody>
+    ${S.habitos.map(hb => `<tr><td>${esc(hb.nome)}<br><small style="color:var(--tinta-2);font-weight:400">${dias.filter(([, dia]) => (S.habitoLog[dia] || []).includes(hb.id)).length}/7 nesta semana</small></td>
+      ${dias.map(([d, dia]) => { const on = (S.habitoLog[dia] || []).includes(hb.id); return `<td><button class="gota-btn" data-act="habito" data-id="${hb.id}" data-dia="${dia}" ${dia > t ? 'disabled' : ''} aria-pressed="${on}" aria-label="${esc(hb.nome)} em ${d}">${gota(hb.cor, on)}</button></td>`; }).join('')}
+      <td>${acoes('habitos', hb.id).replace('class="item-acoes"', 'class="item-acoes" style="opacity:1"')}</td></tr>`).join('')}
+    </tbody></table></div>` : '<div class="vazio">Cadastre um hábito para começar a pintar a semana.</div>'}</section>`;
+}
+
+/* ================= Navegação e ações ================= */
+let tela = location.hash.slice(1) || 'hoje';
+if (!TELAS[tela]) tela = 'hoje';
+function render() {
+  document.querySelectorAll('.nav-btn').forEach(b => { if (b.dataset.view === tela) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  $('#main').innerHTML = `<svg class="mancha-topo" viewBox="0 0 400 300" aria-hidden="true"><g filter="url(#aq-solto)"><ellipse cx="260" cy="120" rx="150" ry="100" fill="#E9B7A6" fill-opacity=".5"/><ellipse cx="330" cy="70" rx="80" ry="60" fill="#C9667A" fill-opacity=".35"/></g></svg>` + TELAS[tela]();
+}
+function ir(v) { tela = v; history.replaceState(null, '', '#' + v); render(); window.scrollTo({ top: 0 }); }
+document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => ir(b.dataset.view)));
+
+const ACOES = {
+  novo: b => abrirForm(b.dataset.col, null, b.dataset.preset ? JSON.parse(b.dataset.preset) : {}),
+  editar: b => abrirForm(b.dataset.col, b.dataset.id),
+  excluir: b => {
+    const col = b.dataset.col, it = S[col].find(x => x.id === b.dataset.id);
+    const nome = it && (it.titulo || it.descricao || it.nome || it.tipo || 'este registro');
+    if (!confirm(`Excluir “${nome}”?`)) return;
+    S[col] = S[col].filter(x => x.id !== b.dataset.id);
+    if (col === 'habitos') for (const d in S.habitoLog) S.habitoLog[d] = S.habitoLog[d].filter(h => h !== b.dataset.id);
+    salvar(); render(); aviso('Excluído');
+  },
+  marcar: b => { const it = S[b.dataset.col].find(x => x.id === b.dataset.id); it.feito = !it.feito; if (it.feito && b.dataset.col === 'tarefas' && !it.data) it.data = hoje(); salvar(); setTimeout(render, 180); },
+  sub: b => { sub[b.dataset.tela] = b.dataset.sub; render(); },
+  ir: b => { if (b.dataset.sub) sub[b.dataset.view] = b.dataset.sub; ir(b.dataset.view); },
+  treino: b => { S.treinoAtual = b.dataset.k; salvar(); render(); },
+  serie: b => {
+    const ex = S.ficha.find(f => f.id === b.dataset.id); const n = contSerie(ex.id) + Number(b.dataset.n);
+    S.serieDia.c[ex.id] = Math.max(0, Math.min(Number(ex.series) + 5, n)); salvar(); render();
+    if (Number(b.dataset.n) > 0 && S.serieDia.c[ex.id] === Number(ex.series)) aviso(`${ex.nome}: concluído!`);
+  },
+  'concluir-treino': () => {
+    const exs = S.ficha.filter(f => f.treino === S.treinoAtual);
+    const series = exs.reduce((s, e) => s + Math.min(contSerie(e.id), e.series), 0);
+    if (!series && !confirm('Nenhuma série marcada. Registrar o treino mesmo assim?')) return;
+    if (S.treinos.some(x => x.data === hoje() && x.treino === S.treinoAtual)) { aviso('Este treino já foi registrado hoje'); return; }
+    S.treinos.push({ id: uid(), data: hoje(), treino: S.treinoAtual, series });
+    exs.forEach(e => delete S.serieDia.c[e.id]);
+    const ks = [...new Set(S.ficha.map(f => f.treino))].sort();
+    S.treinoAtual = ks[(ks.indexOf(S.treinoAtual) + 1) % ks.length] || 'A';
+    salvar(); render(); aviso('Treino registrado. Arrasou!');
+  },
+  ler: b => {
+    const l = S.livros.find(x => x.id === b.dataset.id);
+    abrirDialogo('Registrar leitura', [{ k: 'atual', l: `Em que página você parou? (de ${l.paginas})`, t: 'number', req: 1, inteiro: 1 }], { atual: l.atual }, v => {
+      const nova = Math.min(l.paginas, Math.max(0, v.atual)), lidas = nova - l.atual;
+      if (lidas > 0) S.leituraLog.push({ data: hoje(), paginas: lidas });
+      l.atual = nova;
+      if (nova >= l.paginas && l.status !== 'lido') { l.status = 'lido'; l.terminado = hoje(); salvar(); setTimeout(() => { aviso(`“${l.titulo}” concluído! Conta o que achou.`); abrirOpiniao('livros', l.id); }, 80); }
+    });
+  },
+  opinar: b => abrirOpiniao(b.dataset.col, b.dataset.id),
+  assisti: b => abrirOpiniao('filmes', b.dataset.id, { status: 'visto', data: hoje() }),
+  'filtro-nota': b => { filtroOp[b.dataset.col] = Number(b.dataset.n); render(); },
+  comecar: b => { const l = S.livros.find(x => x.id === b.dataset.id); l.status = 'lendo'; salvar(); render(); },
+  habito: b => {
+    const d = b.dataset.dia, id = b.dataset.id; const arr = S.habitoLog[d] || (S.habitoLog[d] = []);
+    const i = arr.indexOf(id); i >= 0 ? arr.splice(i, 1) : arr.push(id); salvar(); render();
+  },
+  'limpar-feitas': b => { S.tarefas = S.tarefas.filter(x => !(x.area === b.dataset.area && x.feito)); salvar(); render(); },
+  mes: b => { const [y, m] = cal.mes.split('-').map(Number); cal.mes = iso(new Date(y, m - 1 + Number(b.dataset.n), 1)).slice(0, 7); render(); },
+  dia: b => { cal.sel = b.dataset.dia; if (cal.sel.slice(0, 7) !== cal.mes) cal.mes = cal.sel.slice(0, 7); render(); },
+};
+$('#main').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.tagName === 'SELECT') return;
+  ACOES[b.dataset.act]?.(b);
+});
+$('#main').addEventListener('change', e => {
+  if (e.target.dataset.act === 'meta') { S.metaSemanal = Number(e.target.value); salvar(); render(); }
+});
+
+/* ================= Cópia de segurança ================= */
+$('#btnExportar').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
+  a.download = `carla-gestao-${hoje()}.json`; a.click(); URL.revokeObjectURL(a.href);
+  aviso('Cópia baixada');
+});
+$('#btnImportar').addEventListener('click', () => $('#arqImportar').click());
+$('#arqImportar').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const dados = JSON.parse(await f.text());
+    if (!dados.versao) throw 0;
+    if (!confirm('Substituir os dados atuais pelos da cópia?')) return;
+    S = Object.assign(vazio(), dados); salvar(); render(); aviso('Cópia restaurada');
+  } catch (_) { aviso('Arquivo inválido'); }
+  e.target.value = '';
+});
+$('#btnZerar').addEventListener('click', () => {
+  if (!confirm('Apagar todos os dados (inclusive os exemplos) e começar do zero? Baixe uma cópia antes, se quiser guardar algo.')) return;
+  S = vazio(); salvar(); render(); aviso('Tudo limpo. Bom recomeço!');
+});
+
+render();
+</script>
+</body>
+</html>
